@@ -14,7 +14,8 @@ test('the calendar contains 18 digital gifts and six redeemable virtual coupons'
 });
 
 test('each keepsake exists, is a standalone SVG, and has a safe download name', async () => {
-  for (const gift of surprises.filter(gift => gift.image)) {
+  for (const image of surprises.flatMap(gift => [...(gift.image ? [gift.image] : []), ...(gift.stickers || [])])) {
+    const gift = {image};
     assert.match(gift.image.src, /^assets\/gifts\/[a-z-]+\.svg$/);
     const url = new URL(`../${gift.image.src}`, import.meta.url);
     await access(url);
@@ -50,4 +51,32 @@ test('the musical gift is a complete, nonempty PCM WAV with a finite duration', 
   assert.equal(view.getUint32(40, true), wav.byteLength - 44);
   assert.ok(wav.slice(44).some(value => value !== 0));
   assert.ok(MUSIC_DURATION > 5 && MUSIC_DURATION < 15);
+});
+
+
+test('personal gift formats deliver their content without fake replies or broken downloads', async () => {
+  for (const gift of surprises) {
+    const html = renderGiftContent(gift);
+    if (gift.type === 'chat') {
+      assert.ok(gift.messages.length >= 3);
+      assert.equal((html.match(/<p>/g) || []).length, gift.messages.length + gift.paragraphs.length);
+      assert.match(html, /Mensajes de tu gordito/);
+    }
+    if (gift.type === 'dictionary') for (const [term] of gift.entries) assert.ok(html.includes(`<dt>${term}</dt>`));
+    if (gift.type === 'dedication') {
+      assert.equal(gift.track.title, 'HOME');
+      assert.equal(new URL(gift.track.url).hostname, 'www.youtube.com');
+      assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));
+    }
+    if (gift.type === 'stickers') {
+      assert.equal(gift.stickers.length, 6);
+      assert.equal(new Set(gift.stickers.map(sticker => sticker.src)).size, 6);
+      assert.equal((html.match(/data-gift-action="download-sticker"/g) || []).length, 6);
+      for (const sticker of gift.stickers) {
+        const svg = await readFile(new URL(`../${sticker.src}`, import.meta.url), 'utf8');
+        assert.doesNotMatch(svg, /<rect width="600" height="600"/);
+      }
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(surprises), /tus primeras flores|Con cariño, Guillermo|La chica y el sobre rojo/i);
 });

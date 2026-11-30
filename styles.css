@@ -32,3 +32,34 @@
 @media(prefers-reduced-motion:reduce){.tile-face{transition:none}.day-card.opening .tile-face{transform:none;opacity:1}}
 
 @media(max-width:359px){.site-header .wordmark{font-size:27px}#coupons-button>svg{display:none}.header-actions{gap:0}}
+
+/* Sky-blue paper and the little things inside each door. */
+:root{--sky:#bdd9e9;--blue-ink:#294c66}
+.tile-sky{--tile:var(--sky);--tile-ink:var(--blue-ink)}
+.gift-messages{margin-top:25px;padding:24px 20px;background:#e8edf0;display:flex;flex-direction:column;align-items:flex-start;gap:9px;border:1px solid #d0dbe2}
+.messages-from{font-size:13px;color:var(--blue-ink);margin-bottom:7px;letter-spacing:.5px}
+.gift-messages p{background:var(--white);border-radius:2px 15px 15px 15px;padding:11px 15px;font-size:17px;line-height:1.6;max-width:94%;color:var(--blue-ink);overflow-wrap:anywhere}
+.gift-messages p:nth-of-type(3n){margin-bottom:9px}
+.messages-kiss{align-self:flex-end;font-size:30px;color:var(--wine);line-height:1}
+.letter-body:empty{display:none}
+.gift-dictionary{margin:25px 0 0;border-top:1px solid var(--line)}
+.gift-dictionary>div{position:relative;padding:20px 0 20px 39px;border-bottom:1px solid var(--line)}
+.gift-dictionary>div>span{position:absolute;left:0;top:24px;font-size:12px;color:var(--muted)}
+.gift-dictionary dt{font-family:var(--display);font-size:24px;color:var(--wine);line-height:1.3}
+.gift-dictionary dd{margin:9px 0 0;font-size:17px;line-height:1.65}
+.gift-record{margin-top:25px;text-align:center;background:var(--white);padding:25px}
+.record-sleeve{aspect-ratio:1;background:var(--sky);position:relative;overflow:hidden;padding:20px;text-align:left;color:var(--blue-ink)}
+.record-sleeve>span{font-size:16px;font-style:italic;position:relative;z-index:1}
+.record-sleeve>b{position:absolute;bottom:11px;left:18px;font-family:var(--display);font-size:60px;line-height:1;color:var(--paper);letter-spacing:-3px;text-shadow:0 1px var(--blue-ink)}
+.record-disc{width:85%;aspect-ratio:1;border-radius:50%;position:absolute;right:-13%;top:17%;background:repeating-radial-gradient(circle,#283844 0 2px,#384956 3px 4px)}
+.record-disc i{position:absolute;inset:34%;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-style:normal;font-size:27px;color:var(--wine)}
+.gift-record h3{font-family:var(--display);font-size:25px;color:var(--wine);font-weight:400;margin:20px 0 8px}
+.gift-record h3 span{font-family:var(--body);font-size:17px;color:var(--muted)}
+.gift-record>p{font-size:14px;color:var(--muted);line-height:1.6}
+.gift-record a{text-decoration:none;font-size:15px}
+.gift-stickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:25px}
+.gift-stickers figure{margin:0;min-width:0;text-align:center}
+.gift-stickers img{width:100%;display:block;aspect-ratio:1;object-fit:contain;background-color:#fff9ed;background-image:linear-gradient(45deg,#efe8db 25%,transparent 25%),linear-gradient(-45deg,#efe8db 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#efe8db 75%),linear-gradient(-45deg,transparent 75%,#efe8db 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.gift-stickers .letter-link{font-size:14px;line-height:1.4;padding:8px 0;min-height:44px}
+.sticker-help{font-size:14px;color:var(--muted);margin-top:17px;line-height:1.65}
+@media(max-width:650px){.gift-messages{padding:20px 15px}.gift-messages p{font-size:16px}.gift-record{padding:18px}.record-sleeve>b{font-size:52px}.gift-dictionary dt{font-size:22px}.gift-dictionary dd{font-size:16px}}

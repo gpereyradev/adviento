@@ -33,7 +33,7 @@ test('every day has complete content and unique sequential numbering', () => {
   assert.equal(surprises.length, 24);
   assert.deepEqual(surprises.map(item => item.day), Array.from({ length: 24 }, (_, i) => i + 1));
   for (const item of surprises) {
-    assert.ok(item.title && item.label && item.paragraphs.length > 0);
+    assert.ok(item.title && item.label && (item.paragraphs.length > 0 || (item.type === 'chat' && item.messages.length >= 3)));
     if (item.type === 'coupon') assert.ok(item.coupon.reward && item.coupon.details);
     if (item.type === 'plan') assert.ok(item.activity);
   }

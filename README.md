@@ -62,3 +62,5 @@ Las imágenes SVG se convierten en PNG en el navegador al pulsar el botón. La m
 ## Vista de prueba
 
 `npm run build` genera `dist/demo.html` junto al sitio normal. La demo abre todas las fechas, omite la entrada por aniversario, lleva una franja visible y utiliza claves separadas para progreso, favoritos y canjes. Sus códigos llevan el prefijo `DEMO`. Reiniciar la prueba no afecta el calendario real. La dirección principal conserva la entrada y el desbloqueo a medianoche de Perú. La demo es pública y muestra todas las sorpresas.
+
+Los regalos incluyen cartas con apodos, un diccionario de expresiones, un librito, una dedicatoria de HOME, fondos azul cielo y noche, ilustraciones y seis stickers transparentes descargables por separado. El contenido y el reparto completo están en [REGALOS.md](REGALOS.md).

@@ -13,30 +13,32 @@ El calendario contiene **18 regalos digitales completos y 6 cupones canjeables**
 | 20 | Una ilustración personalizada | Preparar una ilustración según su idea y enviársela como imagen. |
 | 24 | Una cremita | Acordar el producto y la presentación antes de comprarlo. |
 
-El cupón 24 se presenta como un regalo de cuidado personal. El producto exacto todavía no está elegido: el usuario mencionó una posible crema Garnier, pero no confirmó el nombre. La web no hace recomendaciones de tratamiento ni promete una marca o presentación concreta. El presupuesto anterior de S/30 no es una cotización de ese producto.
+El producto del cupón 24 se elige al canjearlo: ella confirma el nombre y la presentación antes de comprarlo.
 
 ## Los otros 18 días
 
 | Día | Regalo digital listo al abrir |
 |---|---|
-| 1 | Carta de bienvenida. |
-| 2 | Ramito ilustrado descargable. |
-| 3 | Acróstico LUISA. |
-| 5 | Poema original. |
-| 6 | Fondo de celular con flores. |
-| 7 | Carta para un día difícil. |
-| 9 | Melodía original de cajita musical. |
+| 1 | Mensajitos de bienvenida de su gordito. |
+| 2 | Ramito con envoltura azul cielo. |
+| 3 | Diccionario: siamorcito, muy pro, somos esos, muak y mi vida. |
+| 5 | Una dedicatoria en mensajitos. |
+| 6 | Fondo azul cielo con flores. |
+| 7 | Carta para un día pesado. |
+| 9 | HOME de BTS, con dedicatoria y enlace a la presentación. |
 | 10 | Librito de cuatro páginas. |
-| 11 | Carta de buenas noches. |
-| 13 | Diploma de persona favorita. |
-| 14 | Mariposa ilustrada. |
-| 15 | Cartita de bolsillo. |
-| 17 | Jardín ilustrado. |
+| 11 | Mensajitos de buenas noches. |
+| 13 | Diploma de “muy pro”. |
+| 14 | Ilustración de una camarita. |
+| 15 | Postal “Muak, para llevar”. |
+| 17 | Mensajes de cariño cotidiano. |
 | 18 | Frasquito con doce notitas. |
-| 19 | Fondo nocturno con su nombre. |
-| 21 | Lámina de stickers. |
-| 22 | Cuento corto inventado para Lu. |
-| 23 | Estrella navideña con su nombre. |
+| 19 | Fondo azul noche “mi vida”. |
+| 21 | Seis stickers PNG individuales con transparencia. |
+| 22 | Carta “Amor, vengo a contarte”. |
+| 23 | Estrellita con dedicatoria. |
+
+Las ilustraciones y los stickers se generan con `python scripts/create-gift-art.py`. No dependen de imágenes externas. La canción se abre en YouTube; no se incluye una copia de su audio ni de su letra. Los stickers se descargan como imágenes; no se instalan automáticamente en WhatsApp.
 
 ## Cómo funciona el canje
 

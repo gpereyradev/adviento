@@ -38,11 +38,11 @@ function render(now = experience.now()) {
     [5,1,1,'cream','star','pattern-stripe'], [8,1,2,'red','stocking','tall shape-arch'],
     [3,1,1,'sage','holly',''], [16,2,1,'cream','bird','wide pattern-check'],
     [7,1,1,'red','star','shape-stamp'], [20,1,1,'pink','candy',''],
-    [2,1,2,'sage','house','tall'], [14,1,1,'cream','bow','ribbon'],
+    [2,1,2,'sage','house','tall'], [14,1,1,'sky','bow','ribbon'],
     [11,2,1,'green','envelope','wide'], [19,1,1,'pink','holly','pattern-dots'],
-    [6,1,1,'sage','bird',''], [9,2,2,'red','bow','large ribbon'],
+    [6,1,1,'sky','bird',''], [9,2,2,'red','bow','large ribbon'],
     [21,1,1,'cream','star','shape-stamp'], [4,1,1,'pink','tree',''],
-    [18,1,1,'green','candy',''], [13,2,1,'sage','holly','wide pattern-check'],
+    [18,1,1,'green','candy',''], [13,2,1,'sky','holly','wide pattern-check'],
     [22,1,1,'cream','stocking',''], [10,1,1,'red','bird','pattern-dots'],
     [15,1,1,'pink','bow','ribbon'], [17,1,1,'sage','star','shape-arch'],
     [23,2,1,'cream','envelope','wide pattern-stripe'], [24,2,2,'green','bow','large final']
@@ -51,7 +51,7 @@ function render(now = experience.now()) {
     const status = dayState(day, opened, now);
     const label = status === 'locked' ? `${day} dic.` : status === 'opened' ? 'Abierto' : 'Abrir';
     const name = status === 'locked' ? `Día ${day}, disponible el ${day} de diciembre` : `Día ${day}, ${status === 'opened' ? 'volver a leer' : 'abrir sorpresa'}`;
-    return `<button class="day-card tile-${color} ${style} ${previousAvailable ? 'settled' : ''} ${status}" data-day="${day}" aria-label="${name}" ${status === 'locked' ? 'aria-disabled="true"' : ''} style="--order:${index};--columns:${columns};--rows:${rows}"><span class="tile-face"><span class="tile-paper" aria-hidden="true"></span><span class="tile-ribbon" aria-hidden="true"></span><span class="day-number">${day}</span><svg class="tile-art" aria-hidden="true"><use href="./assets/winter.svg#${art}" /></svg>${day === 1 ? '<span class="tile-note" aria-hidden="true">Empieza<br />por aquí.</span>' : day === 24 ? '<span class="tile-note" aria-hidden="true">Feliz<br />Navidad,<br />mi Lu.</span>' : ''}<span class="day-label">${label}</span><span class="day-status">${status === 'locked' ? lock : status === 'opened' ? heart : spark}</span></span></button>`;
+    return `<button class="day-card tile-${color} ${style} ${previousAvailable ? 'settled' : ''} ${status}" data-day="${day}" aria-label="${name}" ${status === 'locked' ? 'aria-disabled="true"' : ''} style="--order:${index};--columns:${columns};--rows:${rows}"><span class="tile-face"><span class="tile-paper" aria-hidden="true"></span><span class="tile-ribbon" aria-hidden="true"></span><span class="day-number">${day}</span><svg class="tile-art" aria-hidden="true"><use href="./assets/winter.svg#${art}" /></svg>${day === 1 ? '<span class="tile-note" aria-hidden="true">Empieza<br />por aquí.</span>' : day === 24 ? '<span class="tile-note" aria-hidden="true">Feliz<br />Navidad,<br />mi amor.</span>' : ''}<span class="day-label">${label}</span><span class="day-status">${status === 'locked' ? lock : status === 'opened' ? heart : spark}</span></span></button>`;
   }).join('');
   $('#progress-text').textContent = `${opened.length} de 24 detalles descubiertos`;
   $('#progress').value = opened.length;
@@ -72,7 +72,7 @@ function updateCountdown(now = experience.now()) {
   if (experience.preview) { $('#countdown-label').textContent = 'Las 24 cajitas están disponibles para probar'; $('#countdown-detail').textContent = 'El calendario real conserva sus fechas de diciembre.'; $('#countdown-clock').replaceChildren(); return; }
   const target = nextUnlock(now);
   const unopened = available.find(day => !state.opened.includes(day));
-  $('#countdown-label').textContent = available.length === 0 ? 'La magia empieza el 1 de diciembre' : unopened ? `Tu sobre del día ${unopened} te está esperando` : target ? 'Un nuevo detalle te espera mañana' : '24 detalles, todos para ti';
+  $('#countdown-label').textContent = available.length === 0 ? 'Tus regalitos se abren el 1 de diciembre' : unopened ? `Tu sobre del día ${unopened} te está esperando` : target ? 'Un nuevo detalle te espera mañana' : '24 detalles, todos para ti';
   $('#countdown-detail').textContent = available.length === 0 ? 'A medianoche, hora de Perú.' : unopened ? 'Ya puedes abrirlo. Tómate un ratito para ti.' : target ? 'El siguiente sobre se abre a medianoche, hora de Perú.' : 'Puedes volver a leer tus sobres cuando quieras.';
   if (!target) { $('#countdown-clock').replaceChildren(); return; }
   const parts = countdownParts(target, now);
@@ -116,7 +116,7 @@ async function openDay(day) {
   }
   const isFavorite = state.favorites.includes(day);
   currentGift = surprise;
-  showDialog(`<div class="dialog-art" aria-hidden="true">${surprise.type === 'coupon' ? spark : heart}</div><p class="dialog-meta">Día ${day} · ${surprise.label}</p><h2 id="dialog-title">${surprise.title}</h2>${renderGiftContent(surprise, { claim: couponClaims[day], code: couponCode(day, experience.preview), preview: experience.preview })}<p class="signature">Con cariño, ${sender}.</p><div class="dialog-actions"><button class="favorite-toggle" id="favorite-toggle" aria-pressed="${isFavorite}" data-favorite="${day}">${heart}<span>${isFavorite ? 'Guardado en favoritos' : 'Guardar este detalle'}</span></button><span class="dialog-date">${day} de diciembre de 2026</span></div>`);
+  showDialog(`<div class="dialog-art" aria-hidden="true">${surprise.type === 'coupon' ? spark : heart}</div><p class="dialog-meta">Día ${day} · ${surprise.label}</p><h2 id="dialog-title">${surprise.title}</h2>${renderGiftContent(surprise, { claim: couponClaims[day], code: couponCode(day, experience.preview), preview: experience.preview })}<p class="signature">Te amo mucho.<br />${sender}.</p><div class="dialog-actions"><button class="favorite-toggle" id="favorite-toggle" aria-pressed="${isFavorite}" data-favorite="${day}">${heart}<span>${isFavorite ? 'Guardado en favoritos' : 'Guardar este detalle'}</span></button><span class="dialog-date">${day} de diciembre de 2026</span></div>`);
   render();
   if (firstOpen) { chime(); celebrate(); }
 }
@@ -205,7 +205,7 @@ $('#dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
 dialog.addEventListener('close', () => { stopGiftMedia?.(); currentGift = null; document.body.style.overflow = ''; if (returnFocus?.isConnected) returnFocus.focus(); else if (returnFocus?.dataset.day) document.querySelector(`[data-day="${returnFocus.dataset.day}"]`)?.focus(); else $('#saved-button').focus(); });
 $('#saved-button').addEventListener('click', showFavorites);
-$('#intro-button').addEventListener('click', () => showDialog(`<div class="dialog-art" aria-hidden="true">${heart}</div><h2 id="dialog-title">${intro.title}</h2><div class="letter-body">${intro.paragraphs.map(text => `<p>${text}</p>`).join('')}</div><p class="signature">Con cariño, ${sender}.</p>`));
+$('#intro-button').addEventListener('click', () => showDialog(`<div class="dialog-art" aria-hidden="true">${heart}</div><h2 id="dialog-title">${intro.title}</h2><div class="letter-body">${intro.paragraphs.map(text => `<p>${text}</p>`).join('')}</div><p class="signature">Te amo mucho.<br />${sender}.</p>`));
 $('#sound-toggle').addEventListener('click', () => { state.sound = !state.sound; soundIcon(); save(); if (state.sound) chime(); });
 window.addEventListener('storage', event => {
   if (event.key === experience.storageKey || event.key === null) { try { state = readState(localStorage, experience.storageKey); } catch {} if (authenticated) { render(); soundIcon(); } }

@@ -1,398 +1,437 @@
 // 18 regalos digitales y 6 cupones. Detalles de canje en REGALOS.md.
-export const recipient = "Lu";
-export const sender = "Guillermo";
+export const recipient = "Mi amor";
+export const sender = "Tu gordito";
 export const intro = {
-  "title": "Ola ola, Lu",
+  "title": "Para mi amor",
   "paragraphs": [
-    "Te preparé un diciembre de pequeños regalos. Algunos viven aquí: cartas, dibujos y cosas que puedes guardar. Otros son cupones para pedir un detalle hecho especialmente para ti.",
-    "Cada día se abre una casilla distinta. Los cupones tienen su código y puedes guardarlos para canjearlos con Guillermo.",
-    "Ojalá encuentres aquí algo que te guste volver a leer, escuchar o llevar contigo.",
-    "Lo hice pensando en ti."
+    "Amor, quería hacerte algo mío para diciembre. Algo que pudieras abrir de a poquitos.",
+    "Por eso te hice estas 24 cajitas. Hay cartitas, dibujitos, mensajes y unos cupones que me puedes pedir después.",
+    "Espero que al abrirlas sientas que está tu gordito hablándote. Porque todo esto es para ti, mi vida.",
+    "Te amo mucho. Muak."
   ]
 };
 export const surprises = [
   {
     "day": 1,
-    "type": "letter",
-    "title": "Esto es para ti",
-    "label": "Una carta para empezar",
-    "paragraphs": [
-      "Ola ola, Lu. Quería darte algo que durara un poquito más que un mensaje.",
-      "Por eso hice este calendario. Cada número es un detalle que preparé pensando en ti. Puedes leerlo, guardarlo o volver otro día; no tienes que responder nada para recibirlo.",
-      "Me gusta que estés en mi vida. Y quería que diciembre empezara recordándotelo."
+    "type": "chat",
+    "title": "Amor, mira",
+    "label": "Unos mensajitos para empezar",
+    "paragraphs": [],
+    "messages": [
+      "Te hice un calendario, amorcito",
+      "Sí, con 24 regalitos para ti",
+      "Quería que tuvieras algo mío que abrir cada día de diciembre",
+      "Espero que te guste, gordita",
+      "Te amo muchoooo. Muak."
     ]
   },
   {
     "day": 2,
     "type": "art",
-    "title": "Tus primeras flores",
-    "label": "Un ramito digital",
+    "title": "Para mi gordita",
+    "label": "Un ramito para guardar",
     "paragraphs": [
-      "Hoy te regalo estas flores. De las que puedes guardar y que no se marchitan."
+      "Amor, hoy te tocan florecitas. Te las dejo aquí con un beso de tu gordito."
     ],
     "image": {
       "src": "assets/gifts/ramito.svg",
-      "alt": "Siete tulipanes rosados y rojos envueltos en papel, dedicados a Lu",
-      "name": "Un-ramito-para-Lu",
-      "caption": "Un ramito hecho para ti."
+      "alt": "Tulipanes rosados y rojos con envoltura azul cielo y dedicatoria a mi gordita",
+      "name": "Flores-para-mi-gordita",
+      "caption": "Te amo mucho. Muak."
     }
   },
   {
     "day": 3,
-    "type": "acrostic",
-    "title": "Tu nombre, despacito",
-    "label": "Un acróstico para Luisa",
+    "type": "dictionary",
+    "title": "Tú sí me entiendes",
+    "label": "Nuestro pequeño diccionario",
     "paragraphs": [
-      "Cinco letras. Una pequeña dedicatoria en cada una."
+      "Hay cosas que contigo ya se dicen así."
     ],
-    "lines": [
+    "entries": [
       [
-        "L",
-        "Lo bonito de mis días también tiene tu nombre."
+        "Siamorcito",
+        "Un sí, pero con todo el amorcito incluido."
       ],
       [
-        "U",
-        "Un mensaje tuyo y ya tengo ganas de contarte algo."
+        "Muy pro",
+        "Tú, cuando haces tus cositas y te quedan bonitas."
       ],
       [
-        "I",
-        "Incluso en un día normal, me hace ilusión saber de ti."
+        "Somos esos",
+        "Veo algo, pienso en ti y ya quiero mandártelo."
       ],
       [
-        "S",
-        "Si pienso en alguien a quien abrazar, apareces tú."
+        "Muak",
+        "Un besito. Y otro, por si acaso."
       ],
       [
-        "A",
-        "Así, sin una gran explicación: te quiero, Lu."
+        "Mi vida",
+        "Tú. Así de fácil."
       ]
     ]
   },
   {
     "day": 4,
     "type": "coupon",
-    "title": "Una carta solo para ti",
-    "label": "Un cupón para canjear",
+    "title": "Te debo una cartita",
+    "label": "Un regalo pendiente de entregarte",
     "paragraphs": [
-      "Este cupón vale por una carta nueva, escrita a mano para ti. Una que puedas guardar entre tus cosas.",
-      "La dedicatoria será tuya, hecha especialmente al canjearla."
+      "Amorcito, este vale por una carta escrita a mano. Larguita, de esas que puedes doblar y guardar.",
+      "Me la pides cuando quieras, mi vida."
     ],
     "coupon": {
-      "reward": "Una carta personalizada",
-      "details": "Una carta manuscrita de Guillermo, preparada para Lu.",
+      "reward": "Una carta de tu gordito",
+      "details": "Te escribo una carta a mano y te la entrego.",
       "icon": "envelope"
     }
   },
   {
     "day": 5,
-    "type": "poem",
-    "title": "Un poema chiquito",
-    "label": "Versos escritos para ti",
-    "paragraphs": [
-      "El detalle de hoy está hecho de palabras."
-    ],
-    "verses": [
-      "No te traje una gran historia,",
-      "ni una frase de película.",
-      "Te traje este pequeño lugar",
-      "donde siempre hay algo para ti.",
-      "",
-      "Un número, una carta,",
-      "un diciembre por abrir.",
-      "Y en medio de tantas cosas,",
-      "mis ganas de hacerte sonreír."
+    "type": "chat",
+    "title": "Amorcito de mi vida",
+    "label": "Un mensaje bien mío",
+    "paragraphs": [],
+    "messages": [
+      "Amorcito de mi vida",
+      "Y de mi corazón",
+      "Y de todo mi amor",
+      "Mi gordita bella pechocha hermocha",
+      "Eso. Tenía que decírtelo.",
+      "Te amo muchoooo"
     ]
   },
   {
     "day": 6,
     "type": "art",
-    "title": "Flores en tu pantalla",
-    "label": "Un fondo para tu celular",
+    "title": "Azul cielo, obvio",
+    "label": "Tu fondo de pantalla",
     "paragraphs": [
-      "Te hice un fondo de pantalla con flores y tu nombre. Es tuyo: puedes guardarlo y usarlo cuando quieras."
+      "Ya sé cuál azul, amor. Este fondito es para ti."
     ],
     "image": {
       "src": "assets/gifts/fondo-flores.svg",
-      "alt": "Fondo vertical verde con tulipanes y la dedicatoria para Lu",
-      "name": "Fondo-flores-para-Lu",
-      "caption": "Formato vertical para tu celular."
+      "alt": "Fondo azul cielo con flores, un corazón y la palabra amorcito",
+      "name": "Fondo-azul-cielo",
+      "caption": "Azul cielo + florecitas + tú."
     }
   },
   {
     "day": 7,
     "type": "letter",
-    "title": "Si hoy fue un día feo",
-    "label": "Una carta para acompañarte",
+    "title": "Ven acá, mi vida",
+    "label": "Para un día pesado",
     "paragraphs": [
-      "Lu, si hoy se te hizo pesado el día, este es mi pequeño abrazo por escrito.",
-      "Ojalá pudiera quitarte las partes feas. Mientras tanto, quiero recordarte que puedes tener un mal día y seguir siendo alguien a quien quiero muchísimo.",
-      "Aquí no tienes que estar de buen humor ni encontrar qué decir. Esta cartita también es para cuando solo quieres sentirte acompañada."
+      "Amor, no sé cómo te habrá ido hoy. Pero si estás cansada, o te pasó algo feo, ven acá un ratito.",
+      "Cuéntame, gordita. Lo que pasó, lo que te dio cólera, lo que sea. Me gusta saber de ti, también cuando tu día sale mal.",
+      "Ojalá pudiera darte un abrazo ahorita. Te dejo uno aquí mientras. Te amo mucho, mi vida."
     ]
   },
   {
     "day": 8,
     "type": "coupon",
-    "title": "Tu fondo, a tu gusto",
-    "label": "Un cupón para canjear",
+    "title": "Uno a tu gusto",
+    "label": "Un regalo pendiente de entregarte",
     "paragraphs": [
-      "Este cupón vale por un fondo de pantalla hecho a tu gusto: tus colores y el estilo que más te guste.",
-      "Un detalle diseñado especialmente para tu celular."
+      "Amor, este vale por otro fondo, pero tú mandas. Me dices qué quieres que lleve y te lo hago para tu celular.",
+      "Puede tener tu azul cielo, tus fotitos o lo que se te ocurra."
     ],
     "coupon": {
-      "reward": "Un fondo de pantalla a medida",
-      "details": "Lu elige los colores y el estilo; Guillermo prepara la imagen.",
+      "reward": "Un fondo hecho para ti",
+      "details": "Tú eliges la idea y los colores; yo te preparo el fondo.",
       "icon": "star"
     }
   },
   {
     "day": 9,
-    "type": "music",
-    "title": "Tu cajita musical",
-    "label": "Una melodía original",
+    "type": "dedication",
+    "title": "Esta te la sabes",
+    "label": "HOME, para mi amor",
     "paragraphs": [
-      "Te guardé una pequeña melodía de cajita musical. No necesitas buscar una canción ni mandarme nada: este detalle ya está aquí, listo para ti."
+      "HOME va primero aquí también, amor. Como en la playlist que me hiciste.",
+      "Sé que es de tus favoritas. Hoy te la dejo con una dedicatoria mía: te amo mucho, mi vida. Muak."
     ],
-    "music": {
-      "title": "Un diciembre para Lu",
-      "caption": "Una melodía instrumental breve, creada para este regalo."
+    "track": {
+      "title": "HOME",
+      "artist": "BTS",
+      "url": "https://www.youtube.com/watch?v=2rcKpY-4QBI",
+      "caption": "La presentación de HOME en The Tonight Show."
     }
   },
   {
     "day": 10,
     "type": "book",
-    "title": "Un librito para Lu",
-    "label": "Cuatro páginas para ti",
+    "title": "De esas cositas tuyas",
+    "label": "Cuatro páginas para mi gordita",
     "paragraphs": [
-      "Un libro muy pequeño. Lo justo para llevarte unas palabras bonitas."
+      "Un librito chiquito, amor. Anda pasando las páginas."
     ],
     "pages": [
       {
-        "title": "Me haces ilusión",
-        "text": "Me gusta ver tu nombre en mis mensajes. A veces no hay ninguna noticia enorme; solo eres tú contándome algo, y eso ya me interesa."
+        "title": "La camarita",
+        "text": "Me dijiste que te encantaba tu camarita. Me dio mucha alegría saberlo, amor. Yo quería darte algo que te gustara así."
       },
       {
-        "title": "Me gusta tu sonrisa",
-        "text": "No sé cuántas veces te lo digo. Hoy te lo dejo escrito para que puedas encontrarlo otra vez: me gusta mucho verte sonreír."
+        "title": "Tus cartas",
+        "text": "Cuando me preguntaste qué regalo tuyo me gustó más, puse la carta primero. Me encanta que me escribas, gordita. Por eso también quería dejarte palabras mías aquí."
       },
       {
-        "title": "Tienes un lugar aquí",
-        "text": "En las cosas que me dan ganas de contarte. En las canciones que te dedicaría. En esos ratitos en los que me descubro pensando en ti."
+        "title": "Muy pro",
+        "text": "Tú dices que eres muy pro. Yo digo que demasiado pro. Y sí, te hice un diploma. Vas a tener que buscarlo en otra cajita."
       },
       {
-        "title": "La última página",
-        "text": "Si este librito tuviera una dedicatoria al principio, diría lo mismo que al final: para Lu, con mucho cariño. De Guillermo."
+        "title": "Somos esos",
+        "text": "Me encanta cuando vemos cualquier tontería y decimos “somos esos”. Así que aquí va mi dedicatoria de libro: para mi gordita, de su gordito. Somos esos, amor."
       }
     ]
   },
   {
     "day": 11,
-    "type": "letter",
-    "title": "Una carta de buenas noches",
+    "type": "chat",
+    "title": "Bueno, amorcito…",
     "label": "Para antes de dormir",
     "paragraphs": [
-      "Si abriste esto de día, puedes guardarlo para la noche. El regalo no se vence.",
-      "Buenas noches, Lu. Ojalá hoy puedas acomodarte rico, soltar un poco el día y dormir tranquila.",
-      "Te dejo un beso en esta cartita. De esos que no hacen ruido, para no despertarte."
+      "Esta ábrela otra vez cuando te vayas a acostar, mi vida."
+    ],
+    "messages": [
+      "Ya me voy a dormir, amorcito",
+      "Descansa mucho, mi vida",
+      "Te amo muchoooo",
+      "Hasta más tardecito, amor",
+      "Muak muak"
     ]
   },
   {
     "day": 12,
     "type": "coupon",
-    "title": "Canciones dedicadas a ti",
-    "label": "Un cupón para canjear",
+    "title": "Una playlist de tu gordito",
+    "label": "Un regalo pendiente de entregarte",
     "paragraphs": [
-      "Te regalo una playlist elegida para ti, con una pequeña dedicatoria para cada canción.",
-      "Puedes canjearla cuando te provoque tener algo bonito para escuchar."
+      "Tú ya me hiciste una, amor. Ahora me toca a mí.",
+      "Canjea este cupón y te preparo una playlist con canciones que te quiero dedicar. Con una notita mía en cada una."
     ],
     "coupon": {
       "reward": "Una playlist con dedicatorias",
-      "details": "Una selección de canciones hecha por Guillermo para Lu.",
+      "details": "Te paso la playlist y te cuento por qué elegí cada canción.",
       "icon": "bird"
     }
   },
   {
     "day": 13,
     "type": "art",
-    "title": "Queda oficialmente escrito",
-    "label": "Un diploma muy nuestro",
+    "title": "Demasiado pro",
+    "label": "Tu diploma, gordita",
     "paragraphs": [
-      "Este reconocimiento no sirve para conseguir trabajo. Pero sí deja clara una cosa: eres mi persona favorita."
+      "Lo prometido en el librito, amor. Para que quede por escrito."
     ],
     "image": {
       "src": "assets/gifts/diploma.svg",
-      "alt": "Diploma de persona favorita de Guillermo otorgado a Lu",
-      "name": "Diploma-de-mi-persona-favorita",
-      "caption": "Firmado por Guillermo, con muchísimo cariño."
+      "alt": "Diploma a la gordita más pro, firmado por su gordito",
+      "name": "Diploma-muy-pro",
+      "caption": "Sí, amor. Demasiado pro."
     }
   },
   {
     "day": 14,
     "type": "art",
-    "title": "Una mariposa para ti",
-    "label": "Una ilustración dedicada",
+    "title": "Para la de la camarita",
+    "label": "Un dibujito para ti",
     "paragraphs": [
-      "Te regalo una mariposa de papel, convertida en dibujo. Una cosita bonita que puedes guardar sin tener que encontrarle una explicación."
+      "Dijiste que te encantaba tu camarita, así que también tenía que aparecer por aquí. Te hice este dibujito, amor."
     ],
     "image": {
-      "src": "assets/gifts/mariposa.svg",
-      "alt": "Mariposa rosada sobre una tarjeta verde con una dedicatoria a Lu",
-      "name": "Una-mariposa-para-Lu",
-      "caption": "Para alegrarte un rincón del día."
+      "src": "assets/gifts/camarita.svg",
+      "alt": "Cámara ilustrada azul cielo con un corazón en el lente y la frase muy pro",
+      "name": "Mi-gordita-y-su-camarita",
+      "caption": "La fotógrafa es muy pro."
     }
   },
   {
     "day": 15,
     "type": "art",
-    "title": "Una cartita de bolsillo",
-    "label": "Un mensaje para llevar",
+    "title": "Muak, para llevar",
+    "label": "Un besito guardable",
     "paragraphs": [
-      "Te hice una tarjeta pequeña para que puedas guardar estas palabras y encontrarlas cuando te provoque."
+      "Para cuando quieras un besito de tu gordito. Este lo puedes guardar, amor."
     ],
     "image": {
       "src": "assets/gifts/bolsillo.svg",
-      "alt": "Tarjeta con el mensaje: Me gusta tenerte en mi vida, Lu",
-      "name": "Cartita-de-bolsillo-para-Lu",
-      "caption": "Una frase sencilla. Y muy en serio."
+      "alt": "Postal rosa con la palabra Muak y una dedicatoria de tu gordito",
+      "name": "Muak-para-mi-amor",
+      "caption": "Uno no era suficiente. Muak muak."
     }
   },
   {
     "day": 16,
     "type": "coupon",
-    "title": "Mi voz, para guardar",
-    "label": "Un cupón para canjear",
+    "title": "Para que me escuches",
+    "label": "Un regalo pendiente de entregarte",
     "paragraphs": [
-      "Este cupón vale por una nota de voz grabada para ti. Con tu nombre, mis palabras y un mensaje que puedas volver a escuchar.",
-      "Será una grabación nueva, hecha cuando la canjees."
+      "Mi vida, este vale por un audio grabado solo para ti. De tu gordito hablándote bonito.",
+      "Me lo pides y te lo mando para que puedas escucharlo cuando quieras."
     ],
     "coupon": {
-      "reward": "Una nota de voz personalizada",
-      "details": "Guillermo grabará y te entregará el audio al canjear este cupón.",
+      "reward": "Un audio de tu gordito",
+      "details": "Te grabo una nota de voz nueva y te paso el archivo.",
       "icon": "bow"
     }
   },
   {
     "day": 17,
-    "type": "art",
-    "title": "Tu jardín de diciembre",
-    "label": "Una postal ilustrada",
+    "type": "chat",
+    "title": "Me avisas, amor",
+    "label": "De esos mensajes de todos los días",
     "paragraphs": [
-      "Hoy te regalo un jardín chiquito. Con flores de colores y una dedicatoria que no necesita que sea primavera."
+      "A veces te lo digo así, en chiquito. Pero es porque me importa cómo estás, mi vida."
     ],
-    "image": {
-      "src": "assets/gifts/jardin.svg",
-      "alt": "Jardín ilustrado de flores de colores bajo un cielo claro, dedicado a Lu",
-      "name": "Jardin-de-diciembre-para-Lu",
-      "caption": "Un poquito de color, solo para ti."
-    }
+    "messages": [
+      "Ya llegaste, amor?",
+      "Me avisas cuando estés",
+      "Ya comiste, gordita?",
+      "Qué haces, amorcito",
+      "Ven, cuéntame"
+    ]
   },
   {
     "day": 18,
     "type": "jar",
-    "title": "Un frasquito de notitas",
-    "label": "Doce mensajes para ti",
+    "title": "A ver, saca una",
+    "label": "Doce notitas de tu gordito",
     "paragraphs": [
-      "Te dejé doce pequeñas notas dentro de este frasquito. Puedes leerlas todas o volver a sacar una cuando quieras."
+      "Te dejé doce, amor. Puedes sacar otra y otra."
     ],
     "notes": [
-      "Me gusta que estés en mi vida.",
-      "Tu sonrisa merece su propio regalo.",
-      "Hoy también me hace ilusión saber de ti.",
-      "Hay un abrazo mío guardado en estas palabras.",
-      "No necesitas una ocasión especial para recibir cariño.",
-      "Esta nota no pide respuesta. Solo quiere hacerte sonreír.",
-      "Entre tantas cosas del día, también pienso en ti.",
-      "Ojalá hoy te pase algo bonito.",
-      "Aquí tienes una prueba escrita: te quiero mucho.",
-      "Puedes volver a esta notita las veces que quieras.",
-      "Me alegra haberte conocido, Lu.",
-      "La última nota dice lo mismo que todas: este detalle es para ti."
+      "Te amo mucho, mi gordita bella.",
+      "Mi vida, ven que te doy un beso. Muak.",
+      "Siamorcito. Sí te amo muchoooo.",
+      "Eres muy pro, amor. Demasiado pro.",
+      "Vi algo bonito y quería mandártelo. Somos esos.",
+      "Amor, qué ganas de darte un abrazo ahorita.",
+      "Amorcito de mi vida y de mi corazón y de todo mi amor.",
+      "Te mando dos besitos. Muak muak.",
+      "Mi gordita hermocha. Eso, solo venía a decírtelo.",
+      "Me gusta que me cuentes tus cositas, amor.",
+      "Hasta más tardecito, mi vida. Te amo.",
+      "Otro besito porque sí, gordita. Muak."
     ]
   },
   {
     "day": 19,
     "type": "art",
-    "title": "Un cielo con tu nombre",
-    "label": "Otro fondo para tu celular",
+    "title": "Buenas noches, mi vida",
+    "label": "Tu fondito de noche",
     "paragraphs": [
-      "Hoy te regalo un cielo dibujado con tu nombre. No es un mapa de estrellas reales; es una pequeña noche inventada para ti."
+      "Te dejo otro fondo, amor. Este es para cuando quieras tu pantalla más oscurita."
     ],
     "image": {
       "src": "assets/gifts/cielo.svg",
-      "alt": "Fondo nocturno con luna, estrellas y el nombre Lu",
-      "name": "Un-cielo-para-Lu",
-      "caption": "Una noche tranquila para llevar en tu pantalla."
+      "alt": "Fondo azul noche con luna, estrellas y las palabras mi vida",
+      "name": "Buenas-noches-mi-vida",
+      "caption": "Descansa, amorcito. Te amo mucho."
     }
   },
   {
     "day": 20,
     "type": "coupon",
-    "title": "Un dibujo con tu sello",
-    "label": "Un cupón para canjear",
+    "title": "Dime qué te dibujo",
+    "label": "Un regalo pendiente de entregarte",
     "paragraphs": [
-      "Te regalo una ilustración personalizada. Puedes elegir el estilo, los colores o algo que te gustaría que aparezca.",
-      "Un dibujito preparado para ti y que puedas guardar como imagen."
+      "Amor, el dibujito de este cupón lo eliges tú. Me dices qué te gustaría y te lo preparo.",
+      "Puede ser algo de tus cositas favoritas, un personaje o una idea tuya."
     ],
     "coupon": {
-      "reward": "Una ilustración personalizada",
-      "details": "Lu elige la idea y Guillermo prepara su ilustración digital.",
+      "reward": "Un dibujo a tu gusto",
+      "details": "Me cuentas tu idea y te entrego una ilustración digital.",
       "icon": "holly"
     }
   },
   {
     "day": 21,
-    "type": "art",
-    "title": "Tus pequeños stickers",
-    "label": "Una lámina para guardar",
+    "type": "stickers",
+    "title": "Para hablar en nosotros",
+    "label": "Seis imágenes por separado",
     "paragraphs": [
-      "Te hice una lámina de dibujitos: una flor, un sobre, una mariposa y otros detalles. Puedes guardarla como imagen; también queda bonita impresa."
+      "Amor, te hice stickers con nuestras cositas. Guarda los que quieras y mándame un “siamorcito” cuando te provoque."
     ],
-    "image": {
-      "src": "assets/gifts/stickers.svg",
-      "alt": "Seis stickers ilustrados para Lu: flores, corazón, sobre, mariposa, estrella y lazo",
-      "name": "Stickers-para-Lu",
-      "caption": "Una pequeña colección hecha para ti."
-    }
+    "stickers": [
+      {
+        "src": "assets/gifts/sticker-pro.svg",
+        "name": "Sticker-pro",
+        "alt": "Muy pro",
+        "caption": "Muy pro"
+      },
+      {
+        "src": "assets/gifts/sticker-muak.svg",
+        "name": "Sticker-muak",
+        "alt": "Muak",
+        "caption": "Muak"
+      },
+      {
+        "src": "assets/gifts/sticker-si.svg",
+        "name": "Sticker-si",
+        "alt": "Siamorcito",
+        "caption": "Siamorcito"
+      },
+      {
+        "src": "assets/gifts/sticker-somos.svg",
+        "name": "Sticker-somos",
+        "alt": "Somos esos",
+        "caption": "Somos esos"
+      },
+      {
+        "src": "assets/gifts/sticker-camara.svg",
+        "name": "Sticker-camara",
+        "alt": "La camarita",
+        "caption": "La camarita"
+      },
+      {
+        "src": "assets/gifts/sticker-amor.svg",
+        "name": "Sticker-amor",
+        "alt": "Mi amor",
+        "caption": "Mi amor"
+      }
+    ]
   },
   {
     "day": 22,
-    "type": "story",
-    "title": "La chica y el sobre rojo",
-    "label": "Un cuento inventado para ti",
+    "type": "letter",
+    "title": "Amor, vengo a contarte",
+    "label": "Una cartita sin tanta vuelta",
     "paragraphs": [
-      "Una chica llamada Lu encontró un sobre rojo en una banca. Por fuera solo decía su nombre, con una letra un poco chueca.",
-      "Lo abrió esperando una carta enorme. Dentro había una hoja pequeña: «Hoy vi algo bonito y pensé que te gustaría tenerlo». Debajo, alguien había dibujado una flor.",
-      "Lu volteó la hoja. Detrás había otra frase: «No sabía envolver un rato de alegría, así que empecé por esto».",
-      "En una esquina, casi escondida, estaba la firma de Guillermo. La chica dobló la hoja con cuidado y se la guardó. A veces un regalo pequeño encuentra un lugar grande."
+      "El chisme de hoy es que te amo mucho. Sí, otra vez.",
+      "Me gusta cuando vienes a contarme algo y terminas mandándome un montón de mensajitos. Me gusta saber qué hiciste, qué viste y qué te dio risa.",
+      "Quería hacerte un regalo que tuviera esas cositas nuestras. Por eso hay un “muy pro”, un “somos esos”, tu camarita, tu azul cielo y tantos muak por aquí.",
+      "Ojalá te esté gustando, mi gordita. Yo lo hice con mucho amor para ti."
     ]
   },
   {
     "day": 23,
     "type": "art",
-    "title": "Tu estrella de Navidad",
-    "label": "Un adorno dedicado",
+    "title": "Ya casi, mi vida",
+    "label": "Tu estrellita de Navidad",
     "paragraphs": [
-      "Te regalo esta estrella con tu nombre. Puedes guardarla como imagen o conservar su versión en papel si algún día te provoca imprimirla."
+      "Falta una cajita, amorcito. Mientras, te dejo tu estrellita con un te amo de tu gordito."
     ],
     "image": {
       "src": "assets/gifts/estrella.svg",
-      "alt": "Estrella navideña dorada con el nombre Lu y una cinta verde",
-      "name": "Estrella-de-Navidad-para-Lu",
-      "caption": "Un adorno de Navidad que lleva tu nombre."
+      "alt": "Estrella dorada sobre papel azul cielo con la dedicatoria mi vida",
+      "name": "Estrellita-para-mi-vida",
+      "caption": "Te amo muchoooo."
     }
   },
   {
     "day": 24,
     "type": "coupon",
-    "title": "Un regalo para cuidarte",
-    "label": "Un cupón para canjear",
+    "title": "Tu cremita, amor",
+    "label": "Un regalo pendiente de entregarte",
     "paragraphs": [
-      "Para cerrar este calendario, te regalo un cupón por tu cremita.",
-      "Antes de comprarla, elegimos bien el producto y la presentación que quieres. Este detalle queda guardado para ti.",
-      "Feliz Navidad, mi Lu. Te quiero mucho."
+      "Amor, te guardé este para el final.",
+      "Este cupón vale por tu cremita. Me dices bien cuál quieres y la presentación para comprarte la correcta.",
+      "Feliz Navidad, mi vida. Espero que te hayan gustado tus regalitos. Te amo muchoooo."
     ],
     "coupon": {
-      "reward": "Una cremita para ti",
-      "details": "Cupón por un producto de cuidado personal. El producto exacto se acuerda con Guillermo al canjearlo.",
+      "reward": "Tu cremita",
+      "details": "Me muestras el producto exacto que quieres y coordinamos la entrega.",
       "icon": "bow"
     }
   }
