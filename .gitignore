@@ -1,0 +1,8 @@
+dist/
+node_modules/
+.taste-skill/
+.openai/
+*.log
+
+.qa.html
+.qa-future.html
