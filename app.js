@@ -1,6 +1,7 @@
 import { availableDays, dayState, nextUnlock, countdownParts, readState, STORAGE_KEY } from './calendar.mjs';
 import { matchesAnniversary, ENTRY_KEY } from './auth.mjs';
-let surprises, intro, sender;
+let surprises, intro, sender, renderGiftContent, handleGiftAction, stopGiftMedia;
+let currentGift = null;
 let authenticated = false, calendarTimer;
 
 const $ = selector => document.querySelector(selector);
@@ -72,6 +73,7 @@ function updateCountdown(now = new Date()) {
 
 function showDialog(html, preserveReturn = false) {
   if (!authenticated) return;
+  stopGiftMedia?.();
   if (!dialog.open && !preserveReturn) returnFocus = document.activeElement;
   $('#dialog-content').innerHTML = html;
   if (!dialog.open) dialog.showModal();
@@ -92,7 +94,8 @@ function openDay(day) {
   const firstOpen = !state.opened.includes(day);
   if (firstOpen) { state.opened.push(day); save(); }
   const isFavorite = state.favorites.includes(day);
-  showDialog(`<div class="dialog-art" aria-hidden="true">${surprise.type === 'coupon' ? spark : heart}</div><p class="dialog-meta">Día ${day} · ${surprise.label}</p><h2 id="dialog-title">${surprise.title}</h2><div class="letter-body">${surprise.paragraphs.map(text => `<p>${text}</p>`).join('')}</div>${surprise.coupon ? `<div class="coupon"><strong>${surprise.coupon}</strong><small>${surprise.footnote}</small></div>` : ''}${surprise.activity ? `<p class="activity">${surprise.activity}</p>` : ''}<p class="signature">Con cariño, ${sender}.</p><div class="dialog-actions"><button class="favorite-toggle" id="favorite-toggle" aria-pressed="${isFavorite}" data-favorite="${day}">${heart}<span>${isFavorite ? 'Guardado en favoritos' : 'Guardar este detalle'}</span></button><span class="dialog-date">${day} de diciembre de 2026</span></div>`);
+  currentGift = surprise;
+  showDialog(`<div class="dialog-art" aria-hidden="true">${surprise.type === 'physical' ? spark : heart}</div><p class="dialog-meta">Día ${day} · ${surprise.label}</p><h2 id="dialog-title">${surprise.title}</h2>${renderGiftContent(surprise)}<p class="signature">Con cariño, ${sender}.</p><div class="dialog-actions"><button class="favorite-toggle" id="favorite-toggle" aria-pressed="${isFavorite}" data-favorite="${day}">${heart}<span>${isFavorite ? 'Guardado en favoritos' : 'Guardar este detalle'}</span></button><span class="dialog-date">${day} de diciembre de 2026</span></div>`);
   render();
   if (firstOpen) { chime(); celebrate(); }
 }
@@ -140,6 +143,12 @@ function celebrate() {
 
 $('#calendar-grid').addEventListener('click', event => { const button = event.target.closest('[data-day]'); if (button) openDay(Number(button.dataset.day)); });
 $('#dialog-content').addEventListener('click', event => {
+  const giftButton = event.target.closest('[data-gift-action]');
+  if (giftButton) {
+    if (!authenticated || !currentGift || dayState(currentGift.day, state.opened) === 'locked') return;
+    handleGiftAction(giftButton, currentGift, toast).catch(() => toast('No pude abrir ese detalle. Inténtalo otra vez.'));
+    return;
+  }
   const favorite = event.target.closest('[data-favorite]');
   if (favorite) {
     const day = Number(favorite.dataset.favorite);
@@ -154,15 +163,24 @@ $('#dialog-content').addEventListener('click', event => {
 });
 $('#dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
-dialog.addEventListener('close', () => { document.body.style.overflow = ''; if (returnFocus?.isConnected) returnFocus.focus(); else if (returnFocus?.dataset.day) document.querySelector(`[data-day="${returnFocus.dataset.day}"]`)?.focus(); else $('#saved-button').focus(); });
+dialog.addEventListener('close', () => { stopGiftMedia?.(); currentGift = null; document.body.style.overflow = ''; if (returnFocus?.isConnected) returnFocus.focus(); else if (returnFocus?.dataset.day) document.querySelector(`[data-day="${returnFocus.dataset.day}"]`)?.focus(); else $('#saved-button').focus(); });
 $('#saved-button').addEventListener('click', showFavorites);
 $('#intro-button').addEventListener('click', () => showDialog(`<div class="dialog-art" aria-hidden="true">${heart}</div><h2 id="dialog-title">${intro.title}</h2><div class="letter-body">${intro.paragraphs.map(text => `<p>${text}</p>`).join('')}</div><p class="signature">Con cariño, ${sender}.</p>`));
 $('#sound-toggle').addEventListener('click', () => { state.sound = !state.sound; soundIcon(); save(); if (state.sound) chime(); });
 window.addEventListener('storage', event => { if (event.key === STORAGE_KEY || event.key === null) { try { state = readState(localStorage); } catch {} if (authenticated) { render(); soundIcon(); } } });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && authenticated) render(); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && authenticated) render();
+  if (document.hidden) {
+    stopGiftMedia?.();
+    const play = document.querySelector('[data-gift-action="play-music"]');
+    if (play) { play.textContent = 'Escuchar mi melodía'; play.setAttribute('aria-pressed', 'false'); }
+  }
+});
 
 async function enterCalendar({ focus = true } = {}) {
-  ({ surprises, intro, sender } = await import('./surprises.mjs'));
+  const [content, gifts] = await Promise.all([import('./surprises.mjs'), import('./gifts.mjs')]);
+  ({ surprises, intro, sender } = content);
+  ({ renderGiftContent, handleGiftAction, stopGiftMedia } = gifts);
   authenticated = true;
   $('#calendar-page').hidden = false;
   $('#calendar-page').inert = false;
@@ -197,6 +215,8 @@ $('#entry-form').addEventListener('submit', async event => {
 $('#entry-form').addEventListener('input', () => { $('#entry-error').textContent = ''; $('#date-fields').removeAttribute('aria-invalid'); });
 $('#logout-button').addEventListener('click', () => {
   authenticated = false;
+  stopGiftMedia?.();
+  currentGift = null;
   clearInterval(calendarTimer);
   if (dialog.open) dialog.close();
   try { sessionStorage.removeItem(ENTRY_KEY); } catch {}
