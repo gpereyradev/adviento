@@ -1,43 +1,49 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f1dedb" />
-    <meta name="description" content="Para Lu, de Guillermo. 24 pequeñas sorpresas para un diciembre contigo." />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Diciembre contigo · Para Lu</title>
-    <link rel="icon" type="image/svg+xml" href="./assets/heart.svg" />
-    <link rel="stylesheet" href="./styles.css" />
-    <script type="module" src="./app.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#calendario">Ir al calendario</a>
-    <div class="page-shell">
-      <aside class="love-note" aria-labelledby="page-title">
-        <div class="note-top"><a class="wordmark" href="./" aria-label="Para Lu, inicio">para lu<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></span></a><span class="edition">De Guillermo, con amor</span></div>
-        <div class="hero-copy">
-          <h1 id="page-title">Diciembre,<br /><em>contigo.</em></h1>
-          <p>24 pequeños detalles para recordarte<br class="desktop-break" /> lo mucho que me gusta tenerte en mi vida.</p>
-        </div>
-        <div class="illustration-wrap"><img class="hero-art" src="./assets/december.svg" alt="Un sobre para Lu junto a dos gatitos, regalos y un arbolito de Navidad" width="620" height="420" /><span class="handwritten art-caption">mi parte favorita eres tú</span></div>
-        <div class="hero-bottom"><span>Una sorpresa al día.<br />Un diciembre para nosotros.</span><a class="round-link" href="#calendario" aria-label="Ver el calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5 5 5-5" /></svg></a></div>
-      </aside>
-      <main id="calendario">
-        <header class="calendar-top"><span class="month">Diciembre 2026</span><div class="header-actions"><button class="icon-button" id="sound-toggle" aria-label="Activar sonido" aria-pressed="false" title="Activar sonido"></button><button class="text-button" id="saved-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" /></svg>Mis favoritos<span id="saved-count" hidden>0</span></button></div></header>
-        <section class="calendar-intro" aria-labelledby="calendar-title">
-          <div class="title-row"><h2 id="calendar-title">Un día, un detalle.</h2><svg class="intro-spark" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 1c0 22-7 29-29 29 22 0 29 7 29 29 0-22 7-29 29-29C37 30 30 23 30 1Z" /></svg></div>
-          <p>Lu, este rinconcito es solo para ti. Abre un sobre cada día y descubre lo que te preparé.</p>
-          <div class="countdown-panel" id="countdown-panel"><div class="countdown-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 11h18v16H7zM5 7h22v5H5zM16 7v20M16 7C6 9 6-3 12 2c2 1 4 5 4 5Zm0 0c10 2 10-10 4-5-2 1-4 5-4 5Z" /></svg></div><div class="countdown-copy"><strong id="countdown-label">La magia empieza el 1 de diciembre</strong><span id="countdown-detail">A medianoche, hora de Perú.</span></div><div class="countdown-clock" id="countdown-clock" aria-label="Tiempo para la próxima sorpresa"></div></div>
-          <div class="progress-line"><span id="progress-text">0 de 24 sorpresas abiertas</span><span class="handwritten">sin hacer trampa, eh <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></span></div><progress id="progress" max="24" value="0" aria-label="Sorpresas abiertas">0 de 24</progress>
-        </section>
-        <section aria-label="Los 24 sobres de diciembre"><div class="calendar-grid" id="calendar-grid"></div><noscript><p class="noscript">Activa JavaScript para ver el calendario y abrir las sorpresas a partir del 1 de diciembre de 2026.</p></noscript></section>
-        <section class="closing-note" aria-labelledby="closing-title"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 20h36v27H12zM12 20l18 15 18-15M21 12c-6-9 9-13 9-3 0-10 15-6 9 3l-9 9Z" /></svg><div><h2 id="closing-title">Hecho para ti, Lu.</h2><p>No hace falta que sea Navidad para hacerte un detalle.<br />Pero diciembre me dio una buena excusa.</p><button class="letter-link" id="intro-button">Una notita antes de empezar <span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></span></button></div></section>
-        <footer><span>Con cariño, Guillermo.</span><span>Navidad 2026 <span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c0 8-3 11-11 11 8 0 11 3 11 11 0-8 3-11 11-11C15 12 12 9 12 1Z"/></svg></span></span></footer>
-      </main>
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#7c2d36" />
+  <meta name="description" content="Un calendario de adviento para Lu. Un diciembre entero de pequeñas sorpresas, de Guillermo." />
+  <meta name="robots" content="noindex, nofollow" /><title>Nuestro diciembre · Para Lu</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/heart.svg" />
+  <link rel="stylesheet" href="./styles.css" /><script type="module" src="./app.js"></script>
+</head>
+<body class="is-locked">
+  <section class="entry-screen" id="entry-screen" aria-labelledby="entry-title">
+    <header class="entry-top"><a class="wordmark" href="./">para lu.</a><span>Un regalo de Guillermo</span></header>
+    <div class="entry-card">
+      <svg class="entry-ornament" aria-hidden="true"><use href="./assets/winter.svg#wreath" /></svg>
+      <p class="couple-name">Lu &amp; Guillermo</p><h1 id="entry-title">Solo tú sabes.</h1>
+      <p class="entry-description">Antes de abrir tu regalo…<br />¿cuándo empezó lo nuestro?</p>
+      <form id="entry-form">
+        <fieldset id="date-fields" aria-describedby="entry-error"><legend>Nuestra fecha</legend>
+          <div class="date-inputs"><label>Día<input id="entry-day" name="day" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="DD" autocomplete="off" required /></label>
+          <label>Mes<select id="entry-month" name="month" required><option value="" disabled selected>Mes</option><option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option><option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option><option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></label>
+          <label>Año<input id="entry-year" name="year" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="AAAA" autocomplete="off" required /></label></div>
+        </fieldset>
+        <p class="entry-error" id="entry-error" role="alert"></p>
+        <button class="primary-button" id="entry-submit" type="submit">Abrir nuestro diciembre <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" /></svg></button>
+      </form>
+      <p class="entry-footnote">Hay 24 pequeños detalles esperándote.<br /><em>Y todos tienen tu nombre.</em></p>
     </div>
-    <dialog id="surprise-dialog" aria-labelledby="dialog-title"><button class="dialog-close icon-button" id="dialog-close" aria-label="Cerrar sorpresa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button><div id="dialog-content"></div></dialog>
-    <div class="toast" role="status" id="toast"></div>
-    <div class="celebration" aria-hidden="true" id="celebration"></div>
-  </body>
+    <p class="entry-signature">Hecho con amor, para mi persona favorita.</p>
+  </section>
+  <div class="calendar-page" id="calendar-page" hidden inert>
+    <a class="skip-link" href="#calendario">Ir al calendario</a>
+    <header class="site-header"><a class="wordmark" href="./" aria-label="Para Lu, inicio">para lu.</a><span class="header-dedication">De Guillermo, para su Lu.</span><nav class="header-actions" aria-label="Tu calendario"><button class="icon-button" id="sound-toggle" aria-label="Activar sonido" aria-pressed="false" title="Activar sonido"></button><button class="text-button" id="saved-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" /></svg>Favoritos<span id="saved-count" hidden>0</span></button><button class="icon-button" id="logout-button" aria-label="Cerrar el calendario" title="Cerrar el calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M13 8l4 4-4 4M8 12h13" /></svg></button></nav></header>
+    <main>
+      <section class="calendar-hero" aria-labelledby="page-title"><div><h1 id="page-title" tabindex="-1">Nuestro <em>diciembre.</em></h1><p>24 días. 24 formas de decirte que te quiero.</p></div><div class="hero-note"><svg aria-hidden="true"><use href="./assets/winter.svg#holly" /></svg><p>Para ti, Lu.<br />Una ventanita cada día.<br /><em>Sin adelantarte, eh.</em></p></div></section>
+      <section class="advent-board" id="calendario" aria-labelledby="calendar-title">
+        <div class="board-heading"><div><h2 id="calendar-title">Tu calendario de adviento</h2><p>Del 1 al 24 de diciembre de 2026</p></div><div class="progress-wrap"><span id="progress-text">0 de 24 detalles descubiertos</span><progress id="progress" max="24" value="0" aria-label="Detalles descubiertos">0 de 24</progress></div></div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <div class="board-bottom"><span class="board-instruction">Cada número guarda algo para ti.</span><div class="countdown-panel" id="countdown-panel"><div class="countdown-copy"><strong id="countdown-label">Empezamos el 1 de diciembre</strong><span id="countdown-detail">A medianoche, hora de Perú.</span></div><div class="countdown-clock" id="countdown-clock" aria-label="Tiempo para la próxima sorpresa"></div></div></div>
+      </section>
+      <section class="closing-note" aria-labelledby="closing-title"><svg class="closing-art" aria-hidden="true"><use href="./assets/winter.svg#envelope" /></svg><div><h2 id="closing-title">Una cosita más…</h2><p>Quería regalarte algo que no se acabara en un día.<br />Por eso hice este rinconcito para nosotros.</p><button class="letter-link" id="intro-button">Leer mi notita</button></div><p class="signature closing-signature">Con cariño,<br />Guillermo.</p></section>
+    </main>
+    <footer class="site-footer"><span>Hecho pensando en ti.</span><svg aria-hidden="true"><use href="./assets/winter.svg#bow" /></svg><span>Nuestra Navidad, 2026.</span></footer>
+  </div>
+  <noscript><p class="noscript">Activa JavaScript para introducir nuestra fecha y abrir el calendario.</p></noscript>
+  <dialog id="surprise-dialog" aria-labelledby="dialog-title"><button class="dialog-close icon-button" id="dialog-close" aria-label="Cerrar sorpresa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button><div id="dialog-content"></div></dialog>
+  <div class="toast" role="status" id="toast"></div><div class="celebration" aria-hidden="true" id="celebration"></div>
+</body>
 </html>

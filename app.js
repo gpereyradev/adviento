@@ -1,5 +1,7 @@
 import { availableDays, dayState, nextUnlock, countdownParts, readState, STORAGE_KEY } from './calendar.mjs';
-import { surprises, intro, sender } from './surprises.mjs';
+import { matchesAnniversary, ENTRY_KEY } from './auth.mjs';
+let surprises, intro, sender;
+let authenticated = false, calendarTimer;
 
 const $ = selector => document.querySelector(selector);
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
@@ -25,13 +27,27 @@ function toast(message) {
 function render(now = new Date()) {
   const available = availableDays(now);
   const opened = state.opened.filter(day => available.includes(day));
-  $('#calendar-grid').innerHTML = surprises.map(({ day }) => {
+  const tiles = [
+    [1,2,2,'green','tree','large'], [12,2,1,'pink','bow','wide ribbon'],
+    [5,1,1,'cream','star','pattern-stripe'], [8,1,2,'red','stocking','tall shape-arch'],
+    [3,1,1,'sage','holly',''], [16,2,1,'cream','bird','wide pattern-check'],
+    [7,1,1,'red','star','shape-stamp'], [20,1,1,'pink','candy',''],
+    [2,1,2,'sage','house','tall'], [14,1,1,'cream','bow','ribbon'],
+    [11,2,1,'green','envelope','wide'], [19,1,1,'pink','holly','pattern-dots'],
+    [6,1,1,'sage','bird',''], [9,2,2,'red','bow','large ribbon'],
+    [21,1,1,'cream','star','shape-stamp'], [4,1,1,'pink','tree',''],
+    [18,1,1,'green','candy',''], [13,2,1,'sage','holly','wide pattern-check'],
+    [22,1,1,'cream','stocking',''], [10,1,1,'red','bird','pattern-dots'],
+    [15,1,1,'pink','bow','ribbon'], [17,1,1,'sage','star','shape-arch'],
+    [23,2,1,'cream','envelope','wide pattern-stripe'], [24,2,2,'green','bow','large final']
+  ];
+  $('#calendar-grid').innerHTML = tiles.map(([day, columns, rows, color, art, style], index) => {
     const status = dayState(day, opened, now);
-    const label = status === 'locked' ? `${day} dic.` : status === 'opened' ? 'Volver a leer' : 'Abrir sobre';
-    const name = status === 'locked' ? `Día ${day}, disponible el ${day} de diciembre` : `Día ${day}, ${label.toLowerCase()}`;
-    return `<button class="day-card ${previousAvailable ? 'settled' : ''} ${status} ${day === 24 ? 'final' : ''}" data-day="${day}" aria-label="${name}" ${status === 'locked' ? 'aria-disabled="true"' : ''} style="--order:${day}"><span class="envelope"><svg class="envelope-lines" viewBox="0 0 140 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 70 65 140 0M0 110 49 63M140 110 91 63"/></svg>${day % 3 === 0 || day === 24 ? `<span class="day-star" aria-hidden="true">${spark}</span>` : ''}<span class="day-number">${day}</span>${status === 'locked' ? lock : status === 'opened' ? `<span class="day-lock" aria-hidden="true">${heart}</span>` : ''}</span><span class="day-label">${label}</span></button>`;
+    const label = status === 'locked' ? `${day} dic.` : status === 'opened' ? 'Abierto' : 'Abrir';
+    const name = status === 'locked' ? `Día ${day}, disponible el ${day} de diciembre` : `Día ${day}, ${status === 'opened' ? 'volver a leer' : 'abrir sorpresa'}`;
+    return `<button class="day-card tile-${color} ${style} ${previousAvailable ? 'settled' : ''} ${status}" data-day="${day}" aria-label="${name}" ${status === 'locked' ? 'aria-disabled="true"' : ''} style="--order:${index};--columns:${columns};--rows:${rows}"><span class="tile-paper" aria-hidden="true"></span><span class="tile-ribbon" aria-hidden="true"></span><span class="day-number">${day}</span><svg class="tile-art" aria-hidden="true"><use href="./assets/winter.svg#${art}" /></svg>${day === 1 ? '<span class="tile-note" aria-hidden="true">Empieza<br />por aquí.</span>' : day === 24 ? '<span class="tile-note" aria-hidden="true">Feliz<br />Navidad,<br />mi Lu.</span>' : ''}<span class="day-label">${label}</span><span class="day-status">${status === 'locked' ? lock : status === 'opened' ? heart : spark}</span></button>`;
   }).join('');
-  $('#progress-text').textContent = `${opened.length} de 24 sorpresas abiertas`;
+  $('#progress-text').textContent = `${opened.length} de 24 detalles descubiertos`;
   $('#progress').value = opened.length;
   const favoriteCount = state.favorites.filter(day => opened.includes(day)).length;
   $('#saved-count').textContent = favoriteCount;
@@ -41,6 +57,7 @@ function render(now = new Date()) {
 }
 
 function updateCountdown(now = new Date()) {
+  if (!authenticated) return;
   const available = availableDays(now);
   if (previousAvailable !== available.join(',')) { render(now); return; }
   const target = nextUnlock(now);
@@ -54,6 +71,7 @@ function updateCountdown(now = new Date()) {
 }
 
 function showDialog(html, preserveReturn = false) {
+  if (!authenticated) return;
   if (!dialog.open && !preserveReturn) returnFocus = document.activeElement;
   $('#dialog-content').innerHTML = html;
   if (!dialog.open) dialog.showModal();
@@ -63,6 +81,7 @@ function showDialog(html, preserveReturn = false) {
 }
 
 function openDay(day) {
+  if (!authenticated) return;
   // Always recheck the real clock at the moment of opening, including favorite links.
   if (dayState(day, state.opened) === 'locked') {
     toast(`Paciencia, Lu. Este sobre se abre el ${day} de diciembre`);
@@ -73,7 +92,7 @@ function openDay(day) {
   const firstOpen = !state.opened.includes(day);
   if (firstOpen) { state.opened.push(day); save(); }
   const isFavorite = state.favorites.includes(day);
-  showDialog(`<div class="dialog-art" aria-hidden="true">${surprise.type === 'coupon' ? spark : heart}</div><p class="dialog-meta">Sobre ${day} · ${surprise.label}</p><h2 id="dialog-title">${surprise.title}</h2><div class="letter-body">${surprise.paragraphs.map(text => `<p>${text}</p>`).join('')}</div>${surprise.coupon ? `<div class="coupon"><strong>${surprise.coupon}</strong><small>${surprise.footnote}</small></div>` : ''}${surprise.activity ? `<p class="activity">${surprise.activity}</p>` : ''}<p class="signature">Con cariño, ${sender}.</p><div class="dialog-actions"><button class="favorite-toggle" id="favorite-toggle" aria-pressed="${isFavorite}" data-favorite="${day}">${heart}<span>${isFavorite ? 'Guardado en favoritos' : 'Guardar este detalle'}</span></button><span class="dialog-date">${day} de diciembre de 2026</span></div>`);
+  showDialog(`<div class="dialog-art" aria-hidden="true">${surprise.type === 'coupon' ? spark : heart}</div><p class="dialog-meta">Día ${day} · ${surprise.label}</p><h2 id="dialog-title">${surprise.title}</h2><div class="letter-body">${surprise.paragraphs.map(text => `<p>${text}</p>`).join('')}</div>${surprise.coupon ? `<div class="coupon"><strong>${surprise.coupon}</strong><small>${surprise.footnote}</small></div>` : ''}${surprise.activity ? `<p class="activity">${surprise.activity}</p>` : ''}<p class="signature">Con cariño, ${sender}.</p><div class="dialog-actions"><button class="favorite-toggle" id="favorite-toggle" aria-pressed="${isFavorite}" data-favorite="${day}">${heart}<span>${isFavorite ? 'Guardado en favoritos' : 'Guardar este detalle'}</span></button><span class="dialog-date">${day} de diciembre de 2026</span></div>`);
   render();
   if (firstOpen) { chime(); celebrate(); }
 }
@@ -139,6 +158,59 @@ dialog.addEventListener('close', () => { document.body.style.overflow = ''; if (
 $('#saved-button').addEventListener('click', showFavorites);
 $('#intro-button').addEventListener('click', () => showDialog(`<div class="dialog-art" aria-hidden="true">${heart}</div><h2 id="dialog-title">${intro.title}</h2><div class="letter-body">${intro.paragraphs.map(text => `<p>${text}</p>`).join('')}</div><p class="signature">Con cariño, ${sender}.</p>`));
 $('#sound-toggle').addEventListener('click', () => { state.sound = !state.sound; soundIcon(); save(); if (state.sound) chime(); });
-window.addEventListener('storage', event => { if (event.key === STORAGE_KEY || event.key === null) { try { state = readState(localStorage); } catch {} render(); soundIcon(); } });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
-render(); soundIcon(); setInterval(updateCountdown, 1000);
+window.addEventListener('storage', event => { if (event.key === STORAGE_KEY || event.key === null) { try { state = readState(localStorage); } catch {} if (authenticated) { render(); soundIcon(); } } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && authenticated) render(); });
+
+async function enterCalendar({ focus = true } = {}) {
+  ({ surprises, intro, sender } = await import('./surprises.mjs'));
+  authenticated = true;
+  $('#calendar-page').hidden = false;
+  $('#calendar-page').inert = false;
+  $('#entry-screen').hidden = true;
+  document.body.classList.remove('is-locked');
+  render(); soundIcon();
+  clearInterval(calendarTimer);
+  calendarTimer = setInterval(updateCountdown, 1000);
+  if (focus) { window.scrollTo(0, 0); $('#page-title').focus({ preventScroll: true }); }
+}
+
+$('#entry-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const submit = $('#entry-submit');
+  submit.disabled = true;
+  $('#entry-error').textContent = '';
+  try {
+    const valid = await matchesAnniversary({ day: $('#entry-day').value, month: $('#entry-month').value, year: $('#entry-year').value });
+    if (!valid) {
+      $('#entry-error').textContent = 'Esa no es nuestra fecha. Inténtalo otra vez, Lu.';
+      $('#date-fields').setAttribute('aria-invalid', 'true');
+      $('#entry-day').focus();
+      return;
+    }
+    await enterCalendar();
+    try { sessionStorage.setItem(ENTRY_KEY, 'open'); } catch { /* Entry still works without storage. */ }
+    $('#entry-form').reset();
+  } catch {
+    $('#entry-error').textContent = 'No pude abrir el regalo. Vuelve a intentarlo.';
+  } finally { submit.disabled = false; }
+});
+$('#entry-form').addEventListener('input', () => { $('#entry-error').textContent = ''; $('#date-fields').removeAttribute('aria-invalid'); });
+$('#logout-button').addEventListener('click', () => {
+  authenticated = false;
+  clearInterval(calendarTimer);
+  if (dialog.open) dialog.close();
+  try { sessionStorage.removeItem(ENTRY_KEY); } catch {}
+  $('#calendar-page').hidden = true;
+  $('#calendar-page').inert = true;
+  $('#entry-screen').hidden = false;
+  document.body.classList.add('is-locked');
+  $('#entry-error').textContent = '';
+  $('#date-fields').removeAttribute('aria-invalid');
+  $('#entry-form').reset();
+  window.scrollTo(0, 0);
+  $('#entry-day').focus({ preventScroll: true });
+});
+let rememberedEntry = false;
+try { rememberedEntry = sessionStorage.getItem(ENTRY_KEY) === 'open'; } catch {}
+if (rememberedEntry) enterCalendar({ focus: false }).catch(() => { $('#entry-error').textContent = 'No pude cargar tu calendario. Inténtalo otra vez.'; });
+

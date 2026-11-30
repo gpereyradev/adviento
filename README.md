@@ -1,6 +1,6 @@
 # Diciembre, contigo
 
-Calendario de adviento para Lu, de Guillermo. 24 sobres del **1 al 24 de diciembre de 2026**, con cartas, vales y planes. Diseño responsive, ilustración original, favoritos, progreso local y sonido opcional (apagado por defecto). Sin dependencias de ejecución ni servicios externos.
+Calendario de adviento para Lu, de Guillermo. 24 sobres del **1 al 24 de diciembre de 2026**, con cartas, vales y planes. Diseño con 24 casillas de tamaños variados, entrada con la fecha de la relación, favoritos, progreso local y sonido opcional (apagado por defecto). Sin dependencias de ejecución ni servicios externos.
 
 ## Usar
 
@@ -40,3 +40,9 @@ Es un regalo estático: el bloqueo usa el reloj del dispositivo y los textos se 
 ## Accesibilidad
 
 Navegación por teclado, foco visible, diálogos nativos con cierre por Escape, respeto a movimiento reducido, controles con nombres accesibles, sonido voluntario y diseño para celular. La ilustración y las tipografías se sirven localmente. Fuentes: Young Serif y Source Serif 4, bajo SIL Open Font License; licencias en `assets/fonts/`.
+
+## Entrada con nuestra fecha
+
+La pantalla inicial pide día, mes y año de inicio de la relación. La fecha se valida localmente contra un resumen SHA-256 en `auth.mjs` y no aparece como pista en la interfaz. Al acertar, se recuerda el acceso solo en la pestaña actual con `sessionStorage`; el botón de salida vuelve a cerrar el calendario y conserva los favoritos y el progreso. Si se bloquea el almacenamiento, el acceso funciona igualmente durante la visita. El contenido de las sorpresas se carga después de entrar.
+
+La entrada es un detalle personal para un sitio estático, no autenticación de servidor: el código y los archivos del repositorio siguen siendo accesibles públicamente. No protege información privada.
