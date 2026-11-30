@@ -5,12 +5,12 @@ import { surprises } from '../surprises.mjs';
 import { renderGiftContent } from '../gifts.mjs';
 import { createMelodyWav, MUSIC_DURATION } from '../music.mjs';
 
-test('the calendar contains 18 digital gifts and six clearly identified physical presents', () => {
-  const physical = surprises.filter(gift => gift.type === 'physical');
-  assert.deepEqual(physical.map(gift => gift.day), [4, 8, 12, 16, 20, 24]);
-  assert.equal(surprises.filter(gift => gift.type !== 'physical').length, 18);
-  assert.equal(surprises.some(gift => ['plan', 'coupon'].includes(gift.type)), false);
-  for (const gift of physical) assert.ok(gift.physicalGift.name && gift.physicalGift.detail && gift.physicalGift.icon);
+test('the calendar contains 18 digital gifts and six redeemable virtual coupons', () => {
+  const coupons = surprises.filter(gift => gift.type === 'coupon');
+  assert.deepEqual(coupons.map(gift => gift.day), [4, 8, 12, 16, 20, 24]);
+  assert.equal(surprises.filter(gift => gift.type !== 'coupon').length, 18);
+  assert.equal(surprises.some(gift => ['plan', 'physical'].includes(gift.type)), false);
+  for (const gift of coupons) assert.ok(gift.coupon.reward && gift.coupon.details && gift.coupon.icon);
 });
 
 test('each keepsake exists, is a standalone SVG, and has a safe download name', async () => {
@@ -30,7 +30,7 @@ test('every gift renders its complete content and the proper delivery mode', () 
   for (const gift of surprises) {
     const html = renderGiftContent(gift);
     assert.doesNotMatch(html, /undefined|\[object Object\]/);
-    assert.match(html, gift.type === 'physical' ? /Regalo para entregarte en persona/ : /Tu regalo digital/);
+    assert.match(html, gift.type === 'coupon' ? /Un cupón para ti/ : /Tu regalo digital/);
     if (gift.image) assert.match(html, /Guardar imagen PNG/);
     if (gift.type === 'music') assert.match(html, /Escuchar mi melodía/);
     if (gift.type === 'book') assert.ok(gift.pages.length > 1 && gift.pages.every(page => page.title && page.text));

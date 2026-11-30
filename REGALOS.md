@@ -1,79 +1,62 @@
-# Los 24 regalos para Lu
+# Regalos digitales y cupones de Lu
 
-**18 regalos digitales listos en la web + 6 regalos físicos que Guillermo debe preparar.** Cada casilla entrega un detalle para ella. No hay retos, actividades compartidas ni pedidos de que ella produzca algo.
+El calendario contiene **18 regalos digitales completos y 6 cupones canjeables**. Los pequeños paquetes físicos anteriores se sustituyeron por estos cupones.
 
-## Distribución
+## Los seis cupones
 
-| Día | Tipo | Qué recibe |
+| Día | Lo que podrá canjear | Qué tiene que preparar Guillermo al canjearlo |
 |---|---|---|
-| 1 | Digital | Carta de bienvenida escrita para Lu. |
-| 2 | Digital | Ramito ilustrado que puede guardar como PNG. |
-| 3 | Digital | Acróstico completo con su nombre, LUISA. |
-| 4 | Físico | Un chocolate. |
-| 5 | Digital | Poema original corto. |
-| 6 | Digital | Fondo de celular con flores y su nombre, 1080 × 1920. |
-| 7 | Digital | Carta para un día difícil. |
-| 8 | Físico | Una bolsita de gomitas. |
-| 9 | Digital | Melodía original de cajita musical; se escucha y descarga como WAV. |
-| 10 | Digital | Librito de cuatro páginas con dedicatorias. |
-| 11 | Digital | Carta de buenas noches. |
-| 12 | Físico + copia digital | Postal impresa con dedicatoria a mano detrás. |
-| 13 | Digital | Diploma ilustrado de persona favorita. |
-| 14 | Digital | Ilustración de una mariposa dedicada. |
-| 15 | Digital | Cartita de bolsillo descargable. |
-| 16 | Físico | Un paquete pequeño de galletas. |
-| 17 | Digital | Jardín ilustrado dedicado a Lu. |
-| 18 | Digital | Frasquito con doce notitas diferentes. |
-| 19 | Digital | Fondo nocturno con luna, estrellas y su nombre, 1080 × 1920. |
-| 20 | Físico | Una flor de papel hecha a mano. |
-| 21 | Digital | Lámina descargable con seis stickers ilustrados. |
-| 22 | Digital | Cuento corto original: La chica y el sobre rojo. |
-| 23 | Digital | Estrella navideña con su nombre. |
-| 24 | Físico + carta digital | Cajita con dulces y carta manuscrita de Navidad. |
+| 4 | Una carta personalizada | Escribir una carta nueva a mano para Lu. |
+| 8 | Un fondo de pantalla a medida | Diseñar la imagen con el estilo y colores que ella elija. |
+| 12 | Una playlist con dedicatorias | Elegir canciones para ella y escribir una dedicatoria breve para cada una. |
+| 16 | Una nota de voz personalizada | Grabar un mensaje nuevo con su propia voz y entregarle el archivo. |
+| 20 | Una ilustración personalizada | Preparar una ilustración según su idea y enviársela como imagen. |
+| 24 | Una cremita | Acordar el producto y la presentación antes de comprarlo. |
 
-## Presupuesto máximo: S/30
+El cupón 24 se presenta como un regalo de cuidado personal. El producto exacto todavía no está elegido: el usuario mencionó una posible crema Garnier, pero no confirmó el nombre. La web no hace recomendaciones de tratamiento ni promete una marca o presentación concreta. El presupuesto anterior de S/30 no es una cotización de ese producto.
 
-Estos son **topes de gasto propuestos**, no cotizaciones ni compras realizadas. Compra por unidad en una bodega o tienda cercana para evitar delivery; si algo supera su tope, elige una presentación menor.
+## Los otros 18 días
 
-| Para | Tope |
-|---|---:|
-| Día 4: un chocolate pequeño | S/3 |
-| Día 8: gomitas en una presentación pequeña | S/4 |
-| Día 12: impresión de la postal en tamaño A6 | S/2 |
-| Día 16: paquete pequeño de galletas | S/3 |
-| Día 20: papel para una flor y su tallo | S/2 |
-| Día 24: dulces y una cajita pequeña reutilizada o económica | S/8 |
-| Papel, bolsitas o cinta para los otros regalos | S/3 |
-| Reserva para diferencias de precio | S/5 |
-| **Máximo total** | **S/30** |
+| Día | Regalo digital listo al abrir |
+|---|---|
+| 1 | Carta de bienvenida. |
+| 2 | Ramito ilustrado descargable. |
+| 3 | Acróstico LUISA. |
+| 5 | Poema original. |
+| 6 | Fondo de celular con flores. |
+| 7 | Carta para un día difícil. |
+| 9 | Melodía original de cajita musical. |
+| 10 | Librito de cuatro páginas. |
+| 11 | Carta de buenas noches. |
+| 13 | Diploma de persona favorita. |
+| 14 | Mariposa ilustrada. |
+| 15 | Cartita de bolsillo. |
+| 17 | Jardín ilustrado. |
+| 18 | Frasquito con doce notitas. |
+| 19 | Fondo nocturno con su nombre. |
+| 21 | Lámina de stickers. |
+| 22 | Cuento corto inventado para Lu. |
+| 23 | Estrella navideña con su nombre. |
 
-Referencia de tamaño/precio consultada: Tambo muestra gomitas Ambrosoli de 90 g a S/3.90 en su [categoría de galletas y golosinas](https://www.tambo.pe/pedir/categoria/galletas-y-golosinas/RduqPNnhsudbAeBG2). Ese precio puede cambiar. Para chocolates y galletas, el presupuesto contempla unidades o paquetes pequeños, no cajas grandes.
+## Cómo funciona el canje
 
-## Qué tienes que preparar
+1. Lu abre su casilla cuando llega la fecha.
+2. El cupón muestra su regalo y un código, como `LU-2026-04`.
+3. Puede copiarlo o guardar el cupón como PNG para mostrárselo a Guillermo.
+4. Al pulsar **Canjear cupón**, aparece una confirmación.
+5. **Confirmar canje** lo marca como canjeado y conserva la fecha en ese navegador. No vuelve a ofrecer el botón de canje.
+6. Guillermo recibe el código cuando Lu se lo muestra y prepara o entrega el regalo acordado.
 
-- [ ] Elegir el chocolate, las gomitas y las galletas que le gusten, respetando los topes.
-- [ ] Imprimir `assets/gifts/postal.svg` en A6. Escribir atrás: **«Lu, quería que una parte de este calendario también pudiera quedarse entre tus cosas. Me gusta tenerte en mi vida. Con cariño, Guillermo.»**
-- [ ] Hacer una flor de papel: cortar cinco pétalos del mismo tamaño, pegar sus bases alrededor de un pequeño círculo y añadir un tallo de papel enrollado. Escribir en una tarjetita: **«Una flor que no se marchita. Para ti, Lu.»**
-- [ ] Para el día 24, poner algunos dulces en una cajita. Usar una caja limpia que ya tengas ayuda a reservar el presupuesto para el contenido.
-- [ ] Escribir a mano la carta final, usando el texto de abajo o adaptándolo a tu forma de hablar.
-- [ ] Marcar los seis paquetes con sus días: **4, 8, 12, 16, 20 y 24**.
+La web no manda WhatsApp, correos ni notificaciones. El registro es local: no se sincroniza entre dispositivos ni sirve como control antifraude de una tienda. El cupón es un detalle personal y su cumplimiento queda entre ustedes. Borrar datos del navegador también borra el registro local de canjes.
 
-Si no se ven todos esos días, puedes darle los seis paquetes juntos y pedirle que abra el número correspondiente cuando llegue su fecha. Así recibe sus regalos sin necesitar una salida especial cada vez.
+## Cómo probar las cajitas
 
-### Carta manuscrita del día 24
+Abrir **`demo.html`** en el sitio publicado. Esa página entra directamente al calendario, abre las 24 fechas y permite probar la animación, los regalos y los cupones.
 
-Lu:
+- La franja superior dice **Vista de prueba**.
+- Sus códigos empiezan con `DEMO-`, no con `LU-`.
+- Progreso, favoritos y canjes usan claves de almacenamiento distintas al calendario real.
+- **Reiniciar prueba** borra únicamente la información de la demo.
+- El calendario normal sigue en `index.html`, con la entrada por fecha de relación y las fechas reales de diciembre.
 
-Llegaste a la última casilla. Quería terminar este calendario con algo que pudieras guardar entre tus cosas, por eso te escribo esta carta.
-
-Cada detalle fue una forma pequeña de decirte que te quiero. Unas veces con palabras, otras con un dibujo o algo rico. Espero que alguno te haya hecho sonreír cuando lo necesitabas.
-
-Me gusta que estés en mi vida. Me hace ilusión saber de ti, contarte mis cosas y seguir conociéndote. Eso es lo que quería dejarte escrito hoy.
-
-Feliz Navidad, mi amor. Te quiero mucho.
-
-Guillermo.
-
-## Antes de compartirlo
-
-Los digitales están terminados. Los seis físicos son compromisos que aparecen en sus casillas; revisa los textos en `surprises.mjs` y prepara esos detalles. No hay una nota de voz pendiente ni se inventaron fotos o recuerdos de ustedes. El cuento del día 22 se presenta expresamente como ficción y la melodía es instrumental original, no una grabación de Guillermo.
+La demo es una página pública de demostración y muestra las sorpresas completas; comparte con Lu la dirección principal si quieres conservarlas hasta sus fechas.

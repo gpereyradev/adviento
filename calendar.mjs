@@ -31,7 +31,7 @@ export function cleanState(value) {
   return { opened: cleanDays(value?.opened), favorites: cleanDays(value?.favorites), sound: value?.sound === true };
 }
 
-export function readState(storage) {
-  try { return cleanState(JSON.parse(storage.getItem(STORAGE_KEY))); }
+export function readState(storage, key = STORAGE_KEY) {
+  try { return cleanState(JSON.parse(storage.getItem(key))); }
   catch { return cleanState(null); }
 }

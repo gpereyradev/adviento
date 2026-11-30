@@ -1,6 +1,6 @@
 # Diciembre, contigo
 
-Calendario de adviento para Lu, de Guillermo. 24 sobres del **1 al 24 de diciembre de 2026**, con 18 regalos digitales completos y 6 regalos físicos planificados. Diseño con 24 casillas de tamaños variados, entrada con la fecha de la relación, favoritos, progreso local y sonido opcional (apagado por defecto). Sin dependencias de ejecución ni servicios externos.
+Calendario de adviento para Lu, de Guillermo. 24 sobres del **1 al 24 de diciembre de 2026**, con 18 regalos digitales completos y 6 cupones canjeables. Diseño con 24 casillas de tamaños variados, entrada con la fecha de la relación, favoritos, progreso local y sonido opcional (apagado por defecto). Sin dependencias de ejecución ni servicios externos.
 
 ## Usar
 
@@ -20,10 +20,12 @@ El workflow `.github/workflows/pages.yml` verifica y publica cada cambio en `mai
 
 ## Personalizar los detalles
 
-Editar **`surprises.mjs`** para cambiar las 24 sorpresas y la carta inicial. Los textos iniciales son propuestas escritas para este regalo; conviene revisarlos para que representen lo que quieres decir y los regalos físicos que vas a preparar. La distribución y el presupuesto están en `REGALOS.md`.
+Editar **`surprises.mjs`** para cambiar las 24 sorpresas y la carta inicial. Los textos iniciales son propuestas escritas para este regalo; conviene revisarlos para que representen lo que quieres decir y los regalos que vas a cumplir al canjear los cupones. La distribución y el presupuesto están en `REGALOS.md`.
 
 - `paragraphs`: párrafos de la carta.
-- `physicalGift`: regalo que Guillermo entregará en persona.
+- `coupon`: regalo canjeable que Guillermo prepara o entrega al mostrarle el código.
+- `coupons.mjs`: validación y registro local de canjes.
+- `experience.mjs`: separación de fechas y almacenamiento entre calendario real y demo.
 - `image`: ilustración que puede guardar como PNG.
 - `verses`, `lines`, `pages` y `notes`: poema, acróstico, librito y frasco de mensajes.
 - `gifts.mjs`: presentación e interacciones de los regalos.
@@ -51,8 +53,12 @@ La pantalla inicial pide día, mes y año de inicio de la relación. La fecha se
 
 La entrada es un detalle personal para un sitio estático, no autenticación de servidor: el código y los archivos del repositorio siguen siendo accesibles públicamente. No protege información privada.
 
-## Regalos y descargas
+## Regalos, cupones y descargas
 
-Los físicos están en los días 4, 8, 12, 16, 20 y 24, con un presupuesto máximo planificado de S/30 (incluye materiales y reserva). Los precios no aparecen en la web para Lu. El resto se recibe directamente al abrir la casilla: cartas, un poema, un acróstico, ilustraciones, fondos, un librito, notas y una melodía original. No hay actividades de pareja ni vales por contenido pendiente. La preparación de los regalos físicos está explicada en `REGALOS.md`; la web no compra ni entrega esos objetos.
+Los días 4, 8, 12, 16, 20 y 24 contienen cupones por una carta, fondo de pantalla, playlist, nota de voz, ilustración y una crema de cuidado personal, respectivamente. El resto de regalos se recibe directamente al abrir. La preparación de los canjes está explicada en `REGALOS.md`. Los códigos se pueden copiar o guardar como PNG. El canje exige confirmación, registra la fecha en `localStorage` y no vuelve a ofrecer el botón una vez canjeado. No envía mensajes ni sincroniza canjes entre dispositivos.
 
-Las imágenes SVG se convierten en PNG en el propio navegador al pulsar el botón de descarga; la melodía WAV se genera localmente y solo suena al solicitarlo. Se detiene al cerrar la carta o abandonar la pestaña. Las descargas se inician solo al pulsar el botón correspondiente.
+Las imágenes SVG se convierten en PNG en el navegador al pulsar el botón. La melodía WAV se genera localmente y suena solo al solicitarlo; se detiene al cerrar o abandonar la pestaña.
+
+## Vista de prueba
+
+`npm run build` genera `dist/demo.html` junto al sitio normal. La demo abre todas las fechas, omite la entrada por aniversario, lleva una franja visible y utiliza claves separadas para progreso, favoritos y canjes. Sus códigos llevan el prefijo `DEMO`. Reiniciar la prueba no afecta el calendario real. La dirección principal conserva la entrada y el desbloqueo a medianoche de Perú. La demo es pública y muestra todas las sorpresas.
