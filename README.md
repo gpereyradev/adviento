@@ -1,10 +1,12 @@
-# Diciembre, contigo
+# Nuestra historia, en 24 cartas
 
-Calendario de adviento para Lu, de Guillermo. 24 sobres del **1 al 24 de diciembre de 2026**, con 18 regalos digitales completos y 6 cupones canjeables. Diseño con 24 casillas de tamaños variados, entrada con la fecha de la relación, favoritos, progreso local y sonido opcional (apagado por defecto). Sin dependencias de ejecución ni servicios externos.
+Calendario de adviento personal, del **1 al 24 de diciembre de 2026**. Cada cajita contiene una carta completa: recuerdos de antes de ser novios, fechas importantes, bromas, despedidas, disculpas y cosas que quieren hacer mejor.
 
-## Usar
+La experiencia es de lectura: no contiene ilustraciones de regalo, fondos de pantalla, diplomas, stickers, cupones ni melodías generadas. El archivo de conversaciones y los apuntes de preparación no forman parte del repositorio.
 
-Requiere Node.js 22 o superior.
+## Desarrollo
+
+Node.js 22 o superior. Sin dependencias de ejecución.
 
 ```sh
 npm run dev
@@ -12,55 +14,26 @@ npm test
 npm run build
 ```
 
-El servidor local escucha en `http://localhost:3000`. `dist/` contiene la web final y se puede subir directamente a cualquier hosting estático. Todas las rutas son relativas, compatibles con `/adviento/` en GitHub Pages.
+`dist/` contiene el sitio final. Las rutas relativas funcionan bajo `/adviento/`. El workflow de GitHub Pages verifica y publica los cambios de `main`.
 
-## Publicación
+## Contenido
 
-El workflow `.github/workflows/pages.yml` verifica y publica cada cambio en `main`. En el repositorio, activar **Settings → Pages → Source → GitHub Actions**. El enlace esperado es `https://gpereyradev.github.io/adviento/`. También se puede importar este repositorio en Vercel: comando de build `npm run build`, carpeta de salida `dist`, sin instalación de dependencias.
+Las 24 cartas están en `surprises.mjs`. Cada una tiene título, época, subtítulo, párrafos y posdata. Los textos son cartas nuevas, no una transcripción del archivo original ni respuestas atribuidas a otra persona.
 
-## Personalizar los detalles
+`gifts.mjs` presenta las cartas y prepara su descarga como texto UTF-8. `app.js` controla la lectura, las favoritas, los cambios de carta y la entrada. `styles.css` contiene el diseño adaptable. Las tipografías Fredoka y Nunito se sirven localmente; sus licencias SIL Open Font License están en `assets/fonts/`.
 
-Editar **`surprises.mjs`** para cambiar las 24 sorpresas y la carta inicial. Los textos iniciales son propuestas escritas para este regalo; conviene revisarlos para que representen lo que quieres decir y los regalos que vas a cumplir al canjear los cupones. La distribución y el presupuesto están en `REGALOS.md`.
+## Fechas, entrada y progreso
 
-- `paragraphs`: párrafos de la carta.
-- `coupon`: regalo canjeable que Guillermo prepara o entrega al mostrarle el código.
-- `coupons.mjs`: validación y registro local de canjes.
-- `experience.mjs`: separación de fechas y almacenamiento entre calendario real y demo.
-- `image`: ilustración que puede guardar como PNG.
-- `verses`, `lines`, `pages` y `notes`: poema, acróstico, librito y frasco de mensajes.
-- `gifts.mjs`: presentación e interacciones de los regalos.
-- `music.mjs`: melodía original y exportación WAV.
-- `assets/gifts/`: diez ilustraciones originales, sin dependencias externas.
-- `styles.css`: paleta y diseño.
-- `assets/december.svg`: ilustración original del regalo.
-- `calendar.mjs`: año, fechas, zona horaria y persistencia.
+Cada carta se desbloquea a las **00:00 de Perú (UTC−5)**. Las anteriores permanecen disponibles después de Navidad. La fecha se vuelve a comprobar al abrir desde el calendario, la navegación del lector o favoritas; el calendario se actualiza a medianoche y al volver a la pestaña.
 
-## Fechas y almacenamiento
+La entrada pide la fecha de inicio de la relación y la valida contra un resumen SHA-256 en `auth.mjs`. Recuerda la entrada en la pestaña mediante `sessionStorage`. Es un detalle de una web estática: el repositorio es público y los textos están en el código; no es autenticación de servidor ni protección de información privada.
 
-Los sobres se desbloquean a las **00:00 de Perú (UTC−5)**. Antes del 1 de diciembre se ve la portada con cuenta regresiva; no se puede abrir ninguna sorpresa. Los días anteriores siguen disponibles, también después de Navidad. La página comprueba la fecha al abrir cualquier sobre y se actualiza al pasar la medianoche o volver a la pestaña.
+Cartas abiertas y favoritas usan almacenamiento local. Los datos no se envían a un servidor ni se sincronizan entre dispositivos. Esta edición tiene una clave nueva para que las aperturas de los regalos anteriores no marquen estas cartas como leídas. Si el almacenamiento está bloqueado, se puede seguir leyendo durante la sesión.
 
-Progreso y favoritos se guardan únicamente en el navegador de cada dispositivo. Si se borran los datos del sitio o se usa otro navegador, no se conserva el progreso. Si el navegador bloquea almacenamiento, el calendario sigue funcionando durante la sesión.
+## Prueba
 
-Es un regalo estático: el bloqueo usa el reloj del dispositivo y los textos se incluyen en el código. No es un mecanismo de secreto o seguridad; quien inspeccione el código o cambie el reloj puede adelantarse. Para ocultar realmente el contenido futuro hace falta un servidor que lo entregue según una fecha confiable. El repositorio es público; no añadas información privada ni fotos sensibles.
+El build genera `dist/demo.html`, con las 24 fechas disponibles, sin pedir la fecha de entrada y con una franja de prueba visible. Usa almacenamiento separado; **Reiniciar prueba** no borra el progreso real. La demo es pública y contiene todas las cartas: compartir la dirección principal conserva el recorrido por fechas.
 
-## Accesibilidad
+## Lectura y accesibilidad
 
-Navegación por teclado, foco visible, diálogos nativos con cierre por Escape, respeto a movimiento reducido, controles con nombres accesibles, sonido voluntario y diseño para celular. La ilustración y las tipografías se sirven localmente. Fuentes: Young Serif y Source Serif 4, bajo SIL Open Font License; licencias en `assets/fonts/`.
-
-## Entrada con nuestra fecha
-
-La pantalla inicial pide día, mes y año de inicio de la relación. La fecha se valida localmente contra un resumen SHA-256 en `auth.mjs` y no aparece como pista en la interfaz. Al acertar, se recuerda el acceso solo en la pestaña actual con `sessionStorage`; el botón de salida vuelve a cerrar el calendario y conserva los favoritos y el progreso. Si se bloquea el almacenamiento, el acceso funciona igualmente durante la visita. El contenido de las sorpresas se carga después de entrar.
-
-La entrada es un detalle personal para un sitio estático, no autenticación de servidor: el código y los archivos del repositorio siguen siendo accesibles públicamente. No protege información privada.
-
-## Regalos, cupones y descargas
-
-Los días 4, 8, 12, 16, 20 y 24 contienen cupones por una carta, fondo de pantalla, playlist, nota de voz, ilustración y una crema de cuidado personal, respectivamente. El resto de regalos se recibe directamente al abrir. La preparación de los canjes está explicada en `REGALOS.md`. Los códigos se pueden copiar o guardar como PNG. El canje exige confirmación, registra la fecha en `localStorage` y no vuelve a ofrecer el botón una vez canjeado. No envía mensajes ni sincroniza canjes entre dispositivos.
-
-Las imágenes SVG se convierten en PNG en el navegador al pulsar el botón. La melodía WAV se genera localmente y suena solo al solicitarlo; se detiene al cerrar o abandonar la pestaña.
-
-## Vista de prueba
-
-`npm run build` genera `dist/demo.html` junto al sitio normal. La demo abre todas las fechas, omite la entrada por aniversario, lleva una franja visible y utiliza claves separadas para progreso, favoritos y canjes. Sus códigos llevan el prefijo `DEMO`. Reiniciar la prueba no afecta el calendario real. La dirección principal conserva la entrada y el desbloqueo a medianoche de Perú. La demo es pública y muestra todas las sorpresas.
-
-Los regalos incluyen cartas con apodos, un diccionario de expresiones, un librito, una dedicatoria de HOME, fondos azul cielo y noche, ilustraciones y seis stickers transparentes descargables por separado. El contenido y el reparto completo están en [REGALOS.md](REGALOS.md).
+Texto de 17–18 px con interlineado amplio, títulos redondeados, navegación por teclado y controles táctiles. El lector permite descargar cada carta `.txt`, guardar favoritas y pasar a cartas ya desbloqueadas. El cierre admite Escape y devuelve el foco. El movimiento de las cajitas respeta la preferencia de movimiento reducido. No se reproduce audio.

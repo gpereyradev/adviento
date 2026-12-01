@@ -4,7 +4,7 @@ import { resolve, extname, sep } from 'node:path';
 const portIndex = process.argv.indexOf('--port');
 const port = Number(process.env.PORT || (portIndex > -1 ? process.argv[portIndex + 1] : 3000));
 const root = resolve(process.env.SERVE_DIST === '1' ? 'dist' : '.');
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff': 'font/woff' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff': 'font/woff', '.woff2': 'font/woff2' };
 http.createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);

@@ -1,7 +1,7 @@
 export const YEAR = 2026;
 export const TIME_ZONE = 'America/Lima';
 export const TOTAL_DAYS = 24;
-export const STORAGE_KEY = 'para-lu-advent-2026-v1';
+export const STORAGE_KEY = 'para-lu-historia-2026-v2';
 
 export function unlockAt(day) {
   if (!Number.isInteger(day) || day < 1 || day > TOTAL_DAYS) throw new RangeError('Día inválido');

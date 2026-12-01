@@ -1,50 +1,40 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#7c2d36" />
-  <meta name="description" content="Un calendario de adviento para Lu. Un diciembre entero de pequeñas sorpresas, de Guillermo." />
-  <meta name="robots" content="noindex, nofollow" /><title>Nuestro diciembre · Para Lu</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/heart.svg" />
-  <link rel="stylesheet" href="./styles.css" /><script type="module" src="./app.js"></script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b9dff3"><meta name="description" content="Nuestra historia en 24 cartas de diciembre. Para mi amor, de su gordito.">
+  <meta name="robots" content="noindex, nofollow"><title>Nuestra historia · Para mi amor</title>
+  <link rel="icon" href="./assets/heart.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script>
 </head>
 <body class="is-locked">
   <section class="entry-screen" id="entry-screen" aria-labelledby="entry-title">
-    <header class="entry-top"><a class="wordmark" href="./">para ti.</a><span>De tu gordito</span></header>
-    <div class="entry-card">
-      <svg class="entry-ornament" aria-hidden="true"><use href="./assets/winter.svg#wreath" /></svg>
-      <p class="couple-name">Para mi amor</p><h1 id="entry-title">Hola, mi amor.</h1>
-      <p class="entry-description">Hay un regalito para ti, gordita.<br />¿Qué día empezamos a ser novios?</p>
-      <form id="entry-form">
-        <fieldset id="date-fields" aria-describedby="entry-error"><legend>Nuestra fecha</legend>
-          <div class="date-inputs"><label>Día<input id="entry-day" name="day" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="DD" autocomplete="off" required /></label>
+    <header class="entry-top"><a class="wordmark" href="./">amor,</a><span>De tu gordito</span></header>
+    <div class="entry-layout">
+      <div class="entry-intro"><p class="eyebrow">Nuestro diciembre · 2026</p><h1 id="entry-title">Tengo mucho<br>que contarte.</h1><p>Te escribí 24 cartas, mi vida.<br>Y todas hablan de nosotros.</p><span class="entry-love">Te amo muchoooo.</span></div>
+      <div class="entry-card"><div class="paper-tab">Solo tú sabes, amor</div><h2>Nuestra fecha</h2><p>¿Qué día empezamos a ser novios?</p>
+        <form id="entry-form"><fieldset id="date-fields" aria-describedby="entry-error"><legend>El día, el mes y el año</legend>
+          <div class="date-inputs"><label>Día<input id="entry-day" name="day" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="DD" autocomplete="off" required></label>
           <label>Mes<select id="entry-month" name="month" required><option value="" disabled selected>Mes</option><option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option><option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option><option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></label>
-          <label>Año<input id="entry-year" name="year" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="AAAA" autocomplete="off" required /></label></div>
-        </fieldset>
-        <p class="entry-error" id="entry-error" role="alert"></p>
-        <button class="primary-button" id="entry-submit" type="submit">Abrir mis regalitos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" /></svg></button>
-      </form>
-      <p class="entry-footnote">Te hice 24 regalitos, amorcito.<br /><em>Uno para cada día.</em></p>
-    </div>
-    <p class="entry-signature">Te amo mucho, mi vida.</p>
+          <label>Año<input id="entry-year" name="year" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="AAAA" autocomplete="off" required></label></div></fieldset>
+          <p class="entry-error" id="entry-error" role="alert"></p><button class="primary-button" id="entry-submit" type="submit">Abrir lo nuestro</button>
+        </form><p class="entry-footnote">Empieza el 1 de diciembre.<br>Una carta cada día, hasta Navidad.</p>
+      </div>
+    </div><footer class="entry-footer"><span>Para mi amor.</span><span>Muak muak.</span></footer>
   </section>
   <div class="calendar-page" id="calendar-page" hidden inert>
-    <aside class="preview-banner" id="preview-banner" hidden aria-label="Vista de prueba"><div><strong>Vista de prueba</strong><span>Las 24 cajitas están abiertas. Los canjes de prueba se guardan aparte.</span></div><div class="preview-actions"><button id="reset-demo" type="button">Reiniciar prueba</button><a href="./">Ver calendario real</a></div></aside>
-    <a class="skip-link" href="#calendario">Ir al calendario</a>
-    <header class="site-header"><a class="wordmark" href="./" aria-label="Para Lu, inicio">para ti.</a><span class="header-dedication">De tu gordito, con amor.</span><nav class="header-actions" aria-label="Tu calendario"><button class="icon-button" id="sound-toggle" aria-label="Activar sonido" aria-pressed="false" title="Activar sonido"></button><button class="text-button" id="saved-button" aria-label="Mis favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" /></svg><span class="button-caption">Favoritos</span><span id="saved-count" hidden>0</span></button><button class="text-button" id="coupons-button" aria-label="Mis cupones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 5v2m0 3v2m0 3v4" /></svg><span>Cupones</span><span id="coupon-count" hidden>0</span></button><button class="icon-button" id="logout-button" aria-label="Cerrar el calendario" title="Cerrar el calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M13 8l4 4-4 4M8 12h13" /></svg></button></nav></header>
+    <a class="skip-link" href="#calendario">Ir a mis cartas</a>
+    <aside class="preview-banner" id="preview-banner" hidden><div><strong>Estás en la prueba</strong><p>Puedes abrir las 24 cartas. El progreso real se guarda aparte.</p></div><div class="preview-actions"><button id="reset-demo">Reiniciar prueba</button><a href="./">Ver calendario real</a></div></aside>
+    <header class="site-header"><a class="wordmark" href="./" aria-label="Para mi amor, inicio">amor,</a><span class="header-dedication">De tu gordito, para ti.</span><nav class="header-actions" aria-label="Mi calendario"><button class="text-button" id="saved-button"><span aria-hidden="true">♡</span> Favoritas <span id="saved-count"></span></button><button class="secondary-button" id="logout-button">Salir</button></nav></header>
     <main>
-      <section class="calendar-hero" aria-labelledby="page-title"><div><h1 id="page-title" tabindex="-1">Para ti, <em>mi amor.</em></h1><p>Te hice 24 regalitos, gordita. Anda abriendo de a uno.</p></div><div class="hero-note"><svg aria-hidden="true"><use href="./assets/winter.svg#holly" /></svg><p>Amorcito,<br />busca el número de hoy.<br /><em>Adentro hay algo tuyo.</em></p></div></section>
-      <section class="advent-board" id="calendario" aria-labelledby="calendar-title">
-        <div class="board-heading"><div><h2 id="calendar-title">Tu calendario de adviento</h2><p>Del 1 al 24 de diciembre de 2026</p></div><div class="progress-wrap"><span id="progress-text">0 de 24 detalles descubiertos</span><progress id="progress" max="24" value="0" aria-label="Detalles descubiertos">0 de 24</progress></div></div>
-        <div class="calendar-grid" id="calendar-grid"></div>
-        <div class="board-bottom"><span class="board-instruction">Cada número guarda algo para ti.</span><div class="countdown-panel" id="countdown-panel"><div class="countdown-copy"><strong id="countdown-label">Empezamos el 1 de diciembre</strong><span id="countdown-detail">A medianoche, hora de Perú.</span></div><div class="countdown-clock" id="countdown-clock" aria-label="Tiempo para la próxima sorpresa"></div></div></div>
-      </section>
-      <section class="closing-note" aria-labelledby="closing-title"><svg class="closing-art" aria-hidden="true"><use href="./assets/winter.svg#envelope" /></svg><div><h2 id="closing-title">Una cosita más…</h2><p>Amor, ojalá te estén gustando tus regalitos.<br />Todavía te dejé una notita aquí.</p><button class="letter-link" id="intro-button">Leer mi notita</button></div><p class="signature closing-signature">Te amo mucho.<br />Tu gordito.</p></section>
-    </main>
-    <footer class="site-footer"><span>Muak muak, mi vida.</span><svg aria-hidden="true"><use href="./assets/winter.svg#bow" /></svg><span>Nuestra Navidad, 2026.</span></footer>
+      <section class="calendar-hero" aria-labelledby="page-title"><div><p class="eyebrow">Diciembre de 2026 · 24 cartas para ti</p><h1 id="page-title" tabindex="-1">Todo esto<br>somos nosotros.</h1><p class="hero-description">Desde antes de ser novios hasta hoy.<br>Te lo quería escribir bien, mi vida.</p><button class="primary-button" id="continue-button" hidden>Abrir mi carta</button></div><div class="hero-note"><span class="paper-tab">Para mi gordita</span><p>Las risas.<br>Los besitos.<br>Los días difíciles.<br>Y todos los<br><strong>te amo.</strong></p><span>Tu gordito.</span></div></section>
+      <section class="advent-board" id="calendario" aria-labelledby="calendar-title"><div class="board-heading"><div><h2 id="calendar-title">Un día, una carta.</h2><p>Del 1 al 24 de diciembre</p></div><div class="progress-wrap"><span id="progress-text">0 de 24 cartas abiertas</span><progress id="progress" max="24" value="0" aria-label="Cartas abiertas">0 de 24</progress></div></div><div class="calendar-grid" id="calendar-grid"></div><div class="board-bottom"><div><strong id="countdown-label">La primera, el 1 de diciembre.</strong><p id="countdown-detail">A medianoche, hora de Perú.</p></div><div class="countdown-clock" id="countdown-clock" aria-label="Tiempo para la próxima carta"></div></div></section>
+      <section class="closing-note"><div><p class="eyebrow">P. D.</p><h2>Todavía me faltaba decirte algo.</h2><button class="text-button" id="intro-button">Leer la notita de tu gordito</button></div><p>Te amo mucho,<br><strong>mi vida.</strong></p></section>
+    </main><footer class="site-footer"><span>Nuestro diciembre.</span><span>Hasta más tardecito, amor.</span></footer>
   </div>
-  <noscript><p class="noscript">Activa JavaScript para introducir nuestra fecha y abrir el calendario.</p></noscript>
-  <dialog id="surprise-dialog" aria-labelledby="dialog-title"><button class="dialog-close icon-button" id="dialog-close" aria-label="Cerrar sorpresa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button><div id="dialog-content"></div></dialog>
-  <div class="toast" role="status" id="toast"></div><div class="celebration" aria-hidden="true" id="celebration"></div>
-</body>
-</html>
+  <noscript><p class="noscript">Activa JavaScript para ingresar nuestra fecha y leer tus cartas.</p></noscript>
+  <dialog id="surprise-dialog" aria-labelledby="dialog-title"><div class="reader-toolbar"><span>De tu gordito, con amor.</span><button class="dialog-close" id="dialog-close" aria-label="Cerrar carta">Cerrar <span aria-hidden="true">×</span></button></div><div id="dialog-content"></div></dialog>
+  <div class="toast" role="status" id="toast"></div>
+</body></html>
