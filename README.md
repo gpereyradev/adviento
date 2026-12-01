@@ -14,7 +14,7 @@ npm test
 npm run build
 ```
 
-`dist/` contiene el sitio final. Las rutas relativas funcionan bajo `/adviento/`. El workflow de GitHub Pages verifica y publica los cambios de `main`.
+`dist/` contiene el sitio final. Las rutas relativas funcionan bajo `/adviento/`. El workflow de GitHub Pages verifica y publica los cambios de `main`. Cada build identifica las hojas de estilo y los módulos con una misma revisión para que el navegador no mezcle archivos de una edición anterior.
 
 ## Contenido
 
